@@ -1042,6 +1042,31 @@ jobs:
           with open(OUTPUT_LANGS_LIGHT, "w", encoding="utf-8") as f:
               f.write(render_langs_svg(LANGS_THEMES["light"]))
 
+          if not os.path.exists("assets/iit-ropar-logo.svg"):
+              try:
+                  import re
+                  req = urllib.request.Request(
+                      "https://upload.wikimedia.org/wikipedia/en/3/31/Indian_Institute_of_Technology_Ropar_logo.svg",
+                      headers={"User-Agent": "Mozilla/5.0"}
+                  )
+                  with urllib.request.urlopen(req) as resp:
+                      raw_svg = resp.read().decode("utf-8")
+                  m_vb = re.search(r'viewBox="([^"]+)"', raw_svg)
+                  vb = m_vb.group(1) if m_vb else "0 0 300 300"
+                  inner = re.sub(r'^.*?<svg[^>]*>', '', raw_svg, flags=re.DOTALL)
+                  inner = re.sub(r'</svg>\s*$', '', inner, flags=re.DOTALL)
+                  wrapped = (
+                      f'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">'
+                      f'<rect width="120" height="120" rx="16" ry="16" fill="#FFFFFF"/>'
+                      f'<svg x="10" y="10" width="100" height="100" viewBox="{vb}">{inner}</svg>'
+                      f'</svg>'
+                  )
+                  with open("assets/iit-ropar-logo.svg", "w", encoding="utf-8") as lf:
+                      lf.write(wrapped)
+                  print("Generated white-background IIT Ropar logo SVG.")
+              except Exception as e:
+                  print("Could not fetch IIT Ropar logo:", e)
+
           print("Top languages:", [l for l, _ in sorted_langs])
           PY2
       - name: Commit updated statistics
@@ -1049,7 +1074,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add assets/github-stats.svg assets/github-stats-light.svg assets/profile-details.svg assets/profile-details-light.svg assets/streak-stats.svg assets/streak-stats-light.svg assets/top-langs.svg assets/top-langs-light.svg
+          git add assets/*.svg
 
           if git diff --cached --quiet; then
             echo "No changes to GitHub statistics."
