@@ -1048,8 +1048,9 @@ jobs:
       - name: Generate White-Background IIT Ropar Logo PNG
         run: |
           if [ ! -f "assets/iit-ropar-logo.png" ]; then
-            pip install --quiet pillow
-            python3 << 'PY3'
+            python3 -m venv /tmp/pil-venv
+            /tmp/pil-venv/bin/pip install --quiet pillow
+            /tmp/pil-venv/bin/python << 'PY3'
           import io, os, urllib.request
           from PIL import Image, ImageDraw
 
