@@ -385,7 +385,7 @@ jobs:
           STATS_THEMES = {
               "dark": {
                   "bg_start": "#0D1117",
-                  "bg_end": "#161B22",
+                  "bg_end": "#0D1117",
                   "border": "#30363D",
                   "title": "#FFFFFF",
                   "donut_center": "#0D1117",
@@ -621,8 +621,8 @@ jobs:
 
           PROFILE_THEMES = {
               "dark": {
-                  "bg": "#141321",
-                  "border": "#141321",
+                  "bg": "#0D1117",
+                  "border": "#0D1117",
                   "title": "#fe428e",
                   "icon": "#f8d847",
                   "text": "#a9fef7",
@@ -763,8 +763,8 @@ jobs:
 
           STREAK_THEMES = {
               "dark": {
-                  "bg": "#141321",
-                  "border": "#141321",
+                  "bg": "#0D1117",
+                  "border": "#0D1117",
                   "divider": "#E4E2E2",
                   "accent": "#FE428E",
                   "date": "#A9FEF7",
@@ -970,7 +970,7 @@ jobs:
 
           LANGS_THEMES = {
               "dark": {
-                  "bg": "#161B22",
+                  "bg": "#0D1117",
                   "border": "#30363D",
                   "title": "#EDEDED",
                   "lang": "#EDEDED",
