@@ -1045,44 +1045,6 @@ jobs:
           print("Top languages:", [l for l, _ in sorted_langs])
           PY2
 
-      - name: Generate White-Background IIT Ropar Logo PNG
-        run: |
-          if [ ! -f "assets/iit-ropar-logo.png" ]; then
-            python3 -m venv /tmp/pil-venv
-            /tmp/pil-venv/bin/pip install --quiet pillow
-            /tmp/pil-venv/bin/python << 'PY3'
-          import io, os, urllib.request
-          from PIL import Image, ImageDraw
-
-          url = "https://upload.wikimedia.org/wikipedia/en/thumb/3/31/Indian_Institute_of_Technology_Ropar_logo.svg/240px-Indian_Institute_of_Technology_Ropar_logo.svg.png"
-          req = urllib.request.Request(
-              url,
-              headers={"User-Agent": "GitHubProfileStatsBot/1.0 (https://github.com/Vatsal220706)"}
-          )
-          with urllib.request.urlopen(req) as resp:
-              img_bytes = resp.read()
-
-          logo = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
-          logo.thumbnail((220, 220), Image.Resampling.LANCZOS)
-
-          size = 260
-          canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-          mask = Image.new("L", (size, size), 0)
-          draw = ImageDraw.Draw(mask)
-          draw.rounded_rectangle([(0, 0), (size - 1, size - 1)], radius=36, fill=255)
-
-          white_bg = Image.new("RGBA", (size, size), (255, 255, 255, 255))
-          canvas.paste(white_bg, (0, 0), mask)
-
-          offset_x = (size - logo.width) // 2
-          offset_y = (size - logo.height) // 2
-          canvas.paste(logo, (offset_x, offset_y), logo)
-
-          os.makedirs("assets", exist_ok=True)
-          canvas.save("assets/iit-ropar-logo.png", "PNG")
-          print("Generated white-background assets/iit-ropar-logo.png")
-          PY3
-          fi
       - name: Commit updated statistics
         run: |
           git config user.name "github-actions[bot]"
