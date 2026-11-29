@@ -22,7 +22,7 @@ I'm a **3rd-year B.Tech Computer Science Engineering student** and a **Frontend 
 <table>
   <tr>
     <td width="80" align="center">
-      <img src="./assets/iit-ropar-logo.svg?v=2" width="48" height="48" alt="IIT Ropar Logo" />
+      <img src="./assets/spandan-logo.jpg" width="52" alt="Spandan - IIT Ropar Logo" />
     </td>
     <td>
       <strong>Spandan — Open-Source Project (IIT Ropar)</strong><br/>
@@ -31,7 +31,7 @@ I'm a **3rd-year B.Tech Computer Science Engineering student** and a **Frontend 
   </tr>
   <tr>
     <td width="80" align="center">
-      <img src="./assets/iit-ropar-logo.svg?v=2" width="48" height="48" alt="IIT Ropar AI/ML" />
+      <img src="./assets/aiml-logo.png" width="48" height="48" alt="IIT Ropar AI/ML Logo" />
     </td>
     <td>
       <strong>Artificial Intelligence &amp; Machine Learning</strong><br/>
