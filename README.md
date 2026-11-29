@@ -22,7 +22,7 @@ I'm a **3rd-year B.Tech Computer Science Engineering student** and a **Frontend 
 <table>
   <tr>
     <td width="80" align="center">
-      <img src="./assets/spandan-logo.jpg" width="52" alt="Spandan - IIT Ropar Logo" />
+      <img src="./assets/spandan-logo.jpg?v=2" width="48" height="48" alt="Spandan - IIT Ropar Logo" />
     </td>
     <td>
       <strong>Spandan — Open-Source Project (IIT Ropar)</strong><br/>
