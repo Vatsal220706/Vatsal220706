@@ -19,11 +19,53 @@ I'm a **3rd-year B.Tech Computer Science Engineering student** and a **Frontend 
 
 ## 🚀 Currently Working On
 
-* 🔭 **Spandan** — Open-source project by **IIT Ropar**
-* 🧠 Data Structures & Algorithms
-* 🌐 Web Development
-* 🤖 Artificial Intelligence & Machine Learning
-* 💡 Problem Solving & Software Development
+<table>
+  <tr>
+    <td width="80" align="center">
+      <img src="https://upload.wikimedia.org/wikipedia/en/3/31/Indian_Institute_of_Technology_Ropar_logo.svg" width="48" height="48" alt="IIT Ropar Logo" />
+    </td>
+    <td>
+      <strong>🔭 Spandan — Open-Source Project (IIT Ropar)</strong><br/>
+      Contributing to <b>Spandan</b>, an open-source initiative by <b>IIT Ropar</b> — collaborating on frontend development, UI improvements, and real-world open-source workflows.
+    </td>
+  </tr>
+  <tr>
+    <td width="80" align="center">
+      <img src="https://upload.wikimedia.org/wikipedia/en/3/31/Indian_Institute_of_Technology_Ropar_logo.svg" width="48" height="48" alt="IIT Ropar AI/ML" />
+    </td>
+    <td>
+      <strong>🤖 Artificial Intelligence &amp; Machine Learning</strong><br/>
+      Exploring machine learning algorithms, data analysis, and computer vision using <b>Python, Pandas, OpenCV, and Scikit-learn</b> to build intelligent applications.
+    </td>
+  </tr>
+  <tr>
+    <td width="80" align="center">
+      <img src="https://cdn.simpleicons.org/leetcode/FFA116" width="44" height="44" alt="Data Structures & Algorithms" />
+    </td>
+    <td>
+      <strong>🧠 Data Structures &amp; Algorithms (DSA)</strong><br/>
+      Sharpening algorithmic thinking and coding efficiency across arrays, trees, graphs, recursion, and dynamic programming using <b>C++ and Java</b>.
+    </td>
+  </tr>
+  <tr>
+    <td width="80" align="center">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg" width="44" height="44" alt="Web Development" />
+    </td>
+    <td>
+      <strong>🌐 Web Development</strong><br/>
+      Crafting responsive, clean, and user-focused web interfaces and interactive frontend experiences with <b>HTML5, CSS3, and JavaScript</b>.
+    </td>
+  </tr>
+  <tr>
+    <td width="80" align="center">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" width="44" height="44" alt="Software Development" />
+    </td>
+    <td>
+      <strong>💡 Problem Solving &amp; Software Development</strong><br/>
+      Building practical end-to-end projects, practicing clean architecture, and collaborating effectively using <b>Git, GitHub, and Linux</b>.
+    </td>
+  </tr>
+</table>
 
 ---
 
