@@ -30,7 +30,7 @@
     </clipPath>
 </defs>
 <g clip-path='url(#outer_rectangle)'>
-    <rect fill='#141321' rx='14' x='1.5' y='1.5' width='497' height='227'/>
+    <rect fill='#0D1117' rx='14' x='1.5' y='1.5' width='497' height='227'/>
     <g clip-path="url(#card-clip)">
         <rect x="1.5" y="1.5" width="497" height="22" fill="url(#edge-top)"/>
         <rect x="1.5" y="206.5" width="497" height="22" fill="url(#edge-bottom)"/>
@@ -44,7 +44,7 @@
     <!-- Total Contributions -->
     <g transform='translate(83.3, 65)'>
         <text x='0' y='32' text-anchor='middle' fill='#FE428E' font-family='Segoe UI, Ubuntu, sans-serif' font-weight='700' font-size='28'>
-            65
+            66
         </text>
     </g>
     <g transform='translate(83.3, 101)'>
