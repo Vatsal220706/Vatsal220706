@@ -5,14 +5,14 @@
       <stop offset="50%" stop-color="#3B82F6"/>
       <stop offset="100%" stop-color="#1D4ED8"/>
     </linearGradient>
-    <linearGradient id="name-metallic" x1="-100%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="name-metallic" x1="-100%" y1="0%" x2="-20%" y2="0%">
       <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="30%" stop-color="#1D4ED8"/>
-      <stop offset="50%" stop-color="#38BDF8"/>
-      <stop offset="70%" stop-color="#1E3A8A"/>
+      <stop offset="38%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="62%" stop-color="#0F172A"/>
       <stop offset="100%" stop-color="#0F172A"/>
-      <animate attributeName="x1" values="-120%;120%" dur="4s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="20%;260%" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="x1" values="-100%;140%;140%" keyTimes="0;0.14;1" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-20%;220%;220%" keyTimes="0;0.14;1" dur="7s" repeatCount="indefinite"/>
     </linearGradient>
     <linearGradient id="edge-top" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
@@ -48,7 +48,7 @@
   <rect x="48" y="45" width="10" height="10" rx="2.5" fill="#7C93F5"/>
   <text x="68" y="54" font-family="'Courier New', Consolas, monospace" font-size="13" letter-spacing="1.5" fill="#6B7280">B.TECH CSE  ·  FRONTEND &amp; APPLIED AI/ML</text>
 
-  <!-- Editorial Name with Metallic Blue Gradient -->
+  <!-- Editorial Name with Single Metallic Blue Shine -->
   <text x="46" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="400" fill="url(#name-metallic)">Vatsal</text>
   <text x="46" y="218" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-style="italic" font-weight="400" fill="url(#name-metallic)">Jaroli</text>
 
