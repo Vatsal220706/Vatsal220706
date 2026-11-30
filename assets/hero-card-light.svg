@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="390" viewBox="0 0 860 390">
+  <defs>
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="edge-top" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge-bottom" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge-right" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="card-clip">
+      <rect x="1.5" y="1.5" width="857" height="387" rx="18" ry="18"/>
+    </clipPath>
+  </defs>
+
+  <rect x="1.5" y="1.5" width="857" height="387" rx="18" ry="18" fill="#F7F7F5"/>
+  <g clip-path="url(#card-clip)">
+    <rect x="1.5" y="1.5" width="857" height="20" fill="url(#edge-top)"/>
+    <rect x="1.5" y="368.5" width="857" height="20" fill="url(#edge-bottom)"/>
+    <rect x="1.5" y="1.5" width="20" height="387" fill="url(#edge-left)"/>
+    <rect x="838.5" y="1.5" width="20" height="387" fill="url(#edge-right)"/>
+  </g>
+  <rect x="1.5" y="1.5" width="857" height="387" rx="18" ry="18" fill="none" stroke="url(#border-grad)" stroke-width="2.5"/>
+
+  <!-- Eyebrow tag -->
+  <rect x="48" y="45" width="10" height="10" rx="2.5" fill="#7C93F5"/>
+  <text x="68" y="54" font-family="'Courier New', Consolas, monospace" font-size="13" letter-spacing="1.5" fill="#6B7280">B.TECH CSE  ·  FRONTEND &amp; APPLIED AI/ML</text>
+
+  <!-- Editorial Name -->
+  <text x="46" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="400" fill="#111827">Vatsal</text>
+  <text x="46" y="218" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-style="italic" font-weight="400" fill="#111827">Jaroli</text>
+
+  <!-- Bio -->
+  <text x="48" y="266" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#4B5563">I build user-focused frontend apps, explore AI/ML</text>
+  <text x="48" y="290" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#4B5563">pipelines, and contribute to Spandan at IIT Ropar.</text>
+
+  <!-- Bottom link -->
+  <text x="48" y="344" font-family="'Courier New', Consolas, monospace" font-size="14" fill="#374151">github.com/Vatsal220706</text>
+  <text x="246" y="344" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#3B82F6">↗</text>
+
+  <!-- Right-side ASCII art -->
+  <g>
+    <text x="485" y="54" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">                  .:-=++***++=-:.                  </text>
+    <text x="485" y="64.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">              .-+*#%@@@@@@@@@@@%#*+-.              </text>
+    <text x="485" y="75" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">            :+%@@@@@@@@@@@@@@@@@@@@@%+:            </text>
+    <text x="485" y="85.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">          .+%@@@@@%#*++=====++*#%@@@@@%+.          </text>
+    <text x="485" y="96" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">         .*@@@@@+:.             .:+@@@@@*.         </text>
+    <text x="485" y="106.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">        .#@@@@*.   .:-=++++=-:.    .*@@@@#.        </text>
+    <text x="485" y="117" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">        +@@@@=   .+%@@@@@@@@@@%+.   =@@@@+        </text>
+    <text x="485" y="127.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">       :@@@@+   :%@@@@#*++*#@@@@%:   +@@@@:       </text>
+    <text x="485" y="138" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">       +@@@@.  .%@@@%:      :%@@@%.  .@@@@+       </text>
+    <text x="485" y="148.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">       #@@@#   =@@@@:   /\   :@@@@=   #@@@#       </text>
+    <text x="485" y="159" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">       #@@@#   =@@@@.  /  \  .@@@@=   #@@@#       </text>
+    <text x="485" y="169.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">       +@@@@.  .%@@@% / /\ \ %@@@%.  .@@@@+       </text>
+    <text x="485" y="180" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">       :@@@@+   :%@@@%=/==\=%@@@%:   +@@@@:       </text>
+    <text x="485" y="190.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">        +@@@@=   .+%@@@@@@@@@@%+.   =@@@@+        </text>
+    <text x="485" y="201" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">        .#@@@@*.   .:-=++++=-:.    .*@@@@#.        </text>
+    <text x="485" y="211.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">         .*@@@@@+:.             .:+@@@@@*.         </text>
+    <text x="485" y="222" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">          .+%@@@@@%#*++=====++*#%@@@@@%+.          </text>
+    <text x="485" y="232.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">        .---+%@@@@@@@@@@@@@@@@@@@@@@@%+---.        </text>
+    <text x="485" y="243" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">      .+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+.      </text>
+    <text x="485" y="253.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">     :#@@@@@@%#*+=================+*#%@@@@@@#:     </text>
+    <text x="485" y="264" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">    .%@@@@@*:   V A T S A L   J .     :*@@@@@%.    </text>
+    <text x="485" y="274.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">    +@@@@@:    [ FRONTEND | AI/ML ]     :@@@@@+    </text>
+    <text x="485" y="285" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">    #@@@@=   -------------------------   =@@@@#    </text>
+    <text x="485" y="295.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">    %@@@@.   &gt; spandan :: iit_ropar      .@@@@%    </text>
+    <text x="485" y="306" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">    %@@@@.   &gt; dsa :: web :: opensrc     .@@@@%    </text>
+    <text x="485" y="316.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">    +@@@@=                               =@@@@+    </text>
+    <text x="485" y="327" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">     *@@@@%*+++++++++++++++++++++++++++*%@@@@*     </text>
+    <text x="485" y="337.5" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">      :+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%+:      </text>
+    <text x="485" y="348" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#374151" fill-opacity="0.72" xml:space="preserve">         .:--========================--:.          </text>
+  </g>
+</svg>
