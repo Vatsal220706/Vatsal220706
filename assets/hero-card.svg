@@ -11,8 +11,8 @@
       <stop offset="50%" stop-color="#3B82F6"/>
       <stop offset="62%" stop-color="#E2E8F0"/>
       <stop offset="100%" stop-color="#E2E8F0"/>
-      <animate attributeName="x1" values="-100%;140%;140%" keyTimes="0;0.14;1" dur="7s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="-20%;220%;220%" keyTimes="0;0.14;1" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="x1" values="-100%;140%;140%" keyTimes="0;0.21;1" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-20%;220%;220%" keyTimes="0;0.21;1" dur="8s" repeatCount="indefinite"/>
     </linearGradient>
     <linearGradient id="edge-top" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
