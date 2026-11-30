@@ -1,9 +1,9 @@
 <p align="center">
   <a href="https://github.com/Vatsal220706">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-card.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-card-light.svg" />
-      <img src="./assets/hero-card.svg" alt="Vatsal Jaroli — Frontend Engineer & AI/ML Learner" width="100%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-card.svg?v=2" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-card-light.svg?v=2" />
+      <img src="./assets/hero-card.svg?v=2" alt="Vatsal Jaroli — Frontend Engineer & AI/ML Learner" width="100%" />
     </picture>
   </a>
 </p>
