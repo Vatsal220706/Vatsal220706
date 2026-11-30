@@ -44,7 +44,7 @@
     <!-- Total Contributions -->
     <g transform='translate(83.3, 65)'>
         <text x='0' y='32' text-anchor='middle' fill='#D9266F' font-family='Segoe UI, Ubuntu, sans-serif' font-weight='700' font-size='28'>
-            68
+            69
         </text>
     </g>
     <g transform='translate(83.3, 101)'>
@@ -66,7 +66,7 @@
     </g>
     <g transform='translate(250, 162)'>
         <text x='0' y='21' text-anchor='middle' fill='#57606A' font-family='Segoe UI, Ubuntu, sans-serif' font-weight='400' font-size='12'>
-            Nov 28 - Nov 29
+            Nov 28 - Nov 30
         </text>
     </g>
     <!-- Ring -->
@@ -79,7 +79,7 @@
     <!-- Current Streak number -->
     <g transform='translate(250, 65)'>
         <text x='0' y='32' text-anchor='middle' fill='#D97706' font-family='Segoe UI, Ubuntu, sans-serif' font-weight='700' font-size='28'>
-            2
+            3
         </text>
     </g>
 
