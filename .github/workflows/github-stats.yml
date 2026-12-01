@@ -623,7 +623,7 @@ jobs:
               "dark": {
                   "bg": "#0D1117",
                   "border": "#0D1117",
-                  "title": "#38BDF8",
+                  "title": "#FFFFFF",
                   "icon": "#f8d847",
                   "text": "#a9fef7",
                   "axis": "#a9fef7",
@@ -632,7 +632,7 @@ jobs:
               "light": {
                   "bg": "#FFFFFF",
                   "border": "#D0D7DE",
-                  "title": "#0284C7",
+                  "title": "#111827",
                   "icon": "#D97706",
                   "text": "#1F2328",
                   "axis": "#57606A",
