@@ -13,7 +13,7 @@
 
 <p align="center">
   <img 
-  src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=8B5CF6&center=true&vCenter=true&width=700&lines=Open+Source+Contributor;Web+Development+-+Currently+Learning;DSA+Learner;AI%2FML+Learner"
+  src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=24&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&width=780&lines=Open+Source+Contributor;Web+Development+-+Currently+Learning;DSA+Learner;AI%2FML+Learner"
   alt="Typing SVG"
 />
 </p>
