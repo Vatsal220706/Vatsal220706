@@ -93,7 +93,7 @@
         fill="none"
         stroke="#22C55E"
         stroke-width="20"
-        stroke-dasharray="380.13 414.69"
+        stroke-dasharray="380.94 414.69"
         stroke-dashoffset="-0.00"
         transform="rotate(-90 115 126)"
     />
@@ -103,10 +103,10 @@
         cy="126"
         r="66"
         fill="none"
-        stroke="#8B5CF6"
+        stroke="#A855F7"
         stroke-width="20"
-        stroke-dasharray="19.75 414.69"
-        stroke-dashoffset="-380.13"
+        stroke-dasharray="19.29 414.69"
+        stroke-dashoffset="-380.94"
         transform="rotate(-90 115 126)"
     />
     
@@ -115,10 +115,10 @@
         cy="126"
         r="66"
         fill="none"
-        stroke="#3B82F6"
+        stroke="#2563EB"
         stroke-width="20"
         stroke-dasharray="0.00 414.69"
-        stroke-dashoffset="-399.88"
+        stroke-dashoffset="-400.22"
         transform="rotate(-90 115 126)"
     />
     
@@ -127,10 +127,10 @@
         cy="126"
         r="66"
         fill="none"
-        stroke="#06B6D4"
+        stroke="#22D3EE"
         stroke-width="20"
         stroke-dasharray="0.00 414.69"
-        stroke-dashoffset="-399.88"
+        stroke-dashoffset="-400.22"
         transform="rotate(-90 115 126)"
     />
     
@@ -139,10 +139,10 @@
         cy="126"
         r="66"
         fill="none"
-        stroke="#38BDF8"
+        stroke="#6366F1"
         stroke-width="20"
-        stroke-dasharray="14.81 414.69"
-        stroke-dashoffset="-399.88"
+        stroke-dasharray="14.47 414.69"
+        stroke-dashoffset="-400.22"
         transform="rotate(-90 115 126)"
     />
     
@@ -165,7 +165,7 @@
         font-weight="bold"
         fill="#FFFFFF"
     >
-        84
+        86
     </text>
 
     <text
@@ -208,14 +208,14 @@
         font-weight="bold"
         fill="#FFFFFF"
     >
-        77
+        79
     </text>
     
     <circle
         cx="235"
         cy="98"
         r="5.5"
-        fill="#8B5CF6"
+        fill="#A855F7"
     />
 
     <text
@@ -244,7 +244,7 @@
         cx="235"
         cy="128"
         r="5.5"
-        fill="#3B82F6"
+        fill="#2563EB"
     />
 
     <text
@@ -273,7 +273,7 @@
         cx="235"
         cy="158"
         r="5.5"
-        fill="#06B6D4"
+        fill="#22D3EE"
     />
 
     <text
@@ -302,7 +302,7 @@
         cx="235"
         cy="188"
         r="5.5"
-        fill="#38BDF8"
+        fill="#6366F1"
     />
 
     <text
