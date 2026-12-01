@@ -93,7 +93,7 @@
         fill="none"
         stroke="#22C55E"
         stroke-width="20"
-        stroke-dasharray="379.29 414.69"
+        stroke-dasharray="379.72 414.69"
         stroke-dashoffset="-0.00"
         transform="rotate(-90 115 126)"
     />
@@ -105,8 +105,8 @@
         fill="none"
         stroke="#8B5CF6"
         stroke-width="20"
-        stroke-dasharray="20.23 414.69"
-        stroke-dashoffset="-379.29"
+        stroke-dasharray="19.99 414.69"
+        stroke-dashoffset="-379.72"
         transform="rotate(-90 115 126)"
     />
     
@@ -118,7 +118,7 @@
         stroke="#3B82F6"
         stroke-width="20"
         stroke-dasharray="0.00 414.69"
-        stroke-dashoffset="-399.52"
+        stroke-dashoffset="-399.70"
         transform="rotate(-90 115 126)"
     />
     
@@ -130,7 +130,7 @@
         stroke="#F59E0B"
         stroke-width="20"
         stroke-dasharray="0.00 414.69"
-        stroke-dashoffset="-399.52"
+        stroke-dashoffset="-399.70"
         transform="rotate(-90 115 126)"
     />
     
@@ -141,8 +141,8 @@
         fill="none"
         stroke="#EC4899"
         stroke-width="20"
-        stroke-dasharray="15.17 414.69"
-        stroke-dashoffset="-399.52"
+        stroke-dasharray="14.99 414.69"
+        stroke-dashoffset="-399.70"
         transform="rotate(-90 115 126)"
     />
     
@@ -165,7 +165,7 @@
         font-weight="bold"
         fill="#FFFFFF"
     >
-        82
+        83
     </text>
 
     <text
@@ -208,7 +208,7 @@
         font-weight="bold"
         fill="#FFFFFF"
     >
-        75
+        76
     </text>
     
     <circle
