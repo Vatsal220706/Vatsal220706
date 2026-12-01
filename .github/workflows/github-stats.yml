@@ -1100,21 +1100,20 @@ jobs:
                       d_rows += f'<rect x="{track_x}" y="{ry - 4}" width="{fill_w:.1f}" height="8" rx="4" fill="{col}"/>'
                   d_rows += f'<text x="376" y="{ry + 4}" text-anchor="end" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" font-weight="700" fill="{t["text"]}">{val}</text>'
 
-              # Top 5 languages horizontal bar rows (matching telemetry style)
+              # Top 5 languages: clean editorial name + right-aligned percentage
               l_rows = ""
-              for i, (lang, bc) in enumerate(sorted_langs_all[:5]):
+              top5_langs = sorted_langs_all[:5]
+              for i, (lang, bc) in enumerate(top5_langs):
                   pct = bc / total_bytes_all * 100
                   col = l_colors.get(lang, d_colors[i % len(d_colors)])
-                  ry = 48 + i * 24
-                  fill_w = max(5.0, pct / 100.0 * track_w)
-                  short_l = lang if len(lang) <= 12 else lang[:11] + "…"
+                  ry = 54 + i * 23
                   l_rows += (
-                      f'<circle cx="23" cy="{ry}" r="4" fill="{col}"/>'
-                      f'<text x="34" y="{ry + 4}" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" fill="{t["text"]}">{short_l}</text>'
-                      f'<rect x="{track_x}" y="{ry - 4}" width="{track_w}" height="8" rx="4" fill="{t["track"]}"/>'
-                      f'<rect x="{track_x}" y="{ry - 4}" width="{fill_w:.1f}" height="8" rx="4" fill="{col}"/>'
-                      f'<text x="376" y="{ry + 4}" text-anchor="end" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="11.5" fill="{t["muted"]}">{pct:.1f}%</text>'
+                      f'<circle cx="24" cy="{ry - 4}" r="4" fill="{col}"/>'
+                      f'<text x="38" y="{ry}" font-family="Georgia, \'Times New Roman\', serif" font-size="14.5" fill="{t["text"]}">{lang}</text>'
+                      f'<text x="374" y="{ry}" text-anchor="end" font-family="\'Courier New\', Consolas, monospace" font-size="13.5" font-weight="700" fill="{t["title_accent"]}">{pct:.1f}%</text>'
                   )
+                  if i < len(top5_langs) - 1:
+                      l_rows += f'<line x1="22" y1="{ry + 7}" x2="374" y2="{ry + 7}" stroke="{t["tile_border"]}" stroke-width="1"/>'
 
               # 52-week x 7-day Contribution Pulse Matrix inside bottom tile (804 x 116)
               weeks_data = calendar["weeks"][-52:]
