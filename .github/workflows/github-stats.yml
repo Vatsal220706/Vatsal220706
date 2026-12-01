@@ -579,44 +579,6 @@ jobs:
           else:
               x_step = chart_width
 
-          # Build connected scatter plot data
-          # Only drop to 0 when there is a gap of a complete month (4+ consecutive zero weeks);
-          # shorter gaps (< 4 weeks) connect active points directly without dipping to 0.
-          raw_points = []
-          for i, w in enumerate(weekly_totals):
-              x = i * x_step
-              usable_h = chart_height - 10
-              y = (chart_height - 4) - (w["count"] / max_weekly * usable_h) if max_weekly > 0 else (chart_height - 4)
-              raw_points.append((x, y, w["count"]))
-
-          points = []
-          n_raw = len(raw_points)
-          idx_p = 0
-          while idx_p < n_raw:
-              x, y, cnt = raw_points[idx_p]
-              if cnt > 0:
-                  points.append((x, y, cnt))
-                  idx_p += 1
-              else:
-                  # Measure contiguous run of zero-contribution weeks
-                  run_end = idx_p
-                  while run_end < n_raw and raw_points[run_end][2] == 0:
-                      run_end += 1
-                  run_len = run_end - idx_p
-                  is_leading = (idx_p == 0)
-                  # Keep 0s for leading baseline or full-month+ gaps (4+ weeks)
-                  if is_leading or run_len >= 4:
-                      for k in range(idx_p, run_end):
-                          points.append(raw_points[k])
-                  idx_p = run_end
-
-          if len(points) >= 2:
-              line_path = "M" + " L".join(f"{p[0]:.1f},{p[1]:.1f}" for p in points)
-          elif len(points) == 1:
-              line_path = f"M{points[0][0]:.1f},{points[0][1]:.1f}"
-          else:
-              line_path = ""
-
           PROFILE_THEMES = {
               "dark": {
                   "bg": "#0D1117",
@@ -625,11 +587,9 @@ jobs:
                   "icon": "#f8d847",
                   "text": "#a9fef7",
                   "axis": "#a9fef7",
-                  "line_start": "#38BDF8",
-                  "line_mid": "#3B82F6",
-                  "line_end": "#A855F7",
-                  "dot_active": "#22D3EE",
-                  "dot_zero": "#475569",
+                  "bar_top": "#38BDF8",
+                  "bar_mid": "#3B82F6",
+                  "bar_bot": "#1D4ED8",
                   "grid": "#334155",
               },
               "light": {
@@ -639,11 +599,9 @@ jobs:
                   "icon": "#D97706",
                   "text": "#1F2328",
                   "axis": "#57606A",
-                  "line_start": "#0284C7",
-                  "line_mid": "#2563EB",
-                  "line_end": "#7C3AED",
-                  "dot_active": "#2563EB",
-                  "dot_zero": "#94A3B8",
+                  "bar_top": "#3B82F6",
+                  "bar_mid": "#2563EB",
+                  "bar_bot": "#1E40AF",
                   "grid": "#E2E8F0",
               },
           }
@@ -675,10 +633,11 @@ jobs:
               # Build y-axis labels + subtle gridlines
               y_axis_labels = ""
               grid_lines = ""
+              usable_h = chart_height - 6
               num_y_ticks = min(6, max_weekly + 1)
               for i in range(num_y_ticks):
                   val = round(max_weekly * i / (num_y_ticks - 1)) if num_y_ticks > 1 else 0
-                  y = (chart_height - 4) - (val / max_weekly * (chart_height - 10)) if max_weekly > 0 else (chart_height - 4)
+                  y = chart_height - (val / max_weekly * usable_h) if max_weekly > 0 else chart_height
                   y_axis_labels += f"""
               <g transform="translate(0,{y:.1f})">
                   <line stroke="{t['axis']}" x2="6"/>
@@ -688,21 +647,23 @@ jobs:
                   if i > 0:
                       grid_lines += f'<line x1="-30" y1="{y:.1f}" x2="{chart_width - 30}" y2="{y:.1f}" stroke="{t["grid"]}" stroke-dasharray="3 3" stroke-width="1"/>'
 
-              # Build scatter dots
-              scatter_dots = ""
-              for x, y, cnt in points:
-                  if cnt > 0:
-                      scatter_dots += f'<circle cx="{x - 30:.1f}" cy="{y:.1f}" r="3.4" fill="{t["dot_active"]}" stroke="{t["bg"]}" stroke-width="1.3"/>'
-                  else:
-                      scatter_dots += f'<circle cx="{x - 30:.1f}" cy="{y:.1f}" r="1.6" fill="{t["dot_zero"]}" opacity="0.5"/>'
+              # Build blue bar graph
+              bar_rects = ""
+              bar_w = max(2.8, x_step * 0.68)
+              for i, w in enumerate(weekly_totals):
+                  if w["count"] > 0 and max_weekly > 0:
+                      bar_h = max(3.0, w["count"] / max_weekly * usable_h)
+                      bx = (i * x_step) - 30 - (bar_w / 2)
+                      by = chart_height - bar_h
+                      bar_rects += f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="1.6" ry="1.6" fill="url(#bar-grad)"/>'
 
               return f"""<svg xmlns="http://www.w3.org/2000/svg" width="620" height="250" viewBox="0 0 620 250">
           <defs>
               {render_border_defs(620, 250, 12)}
-              <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="{t['line_start']}"/>
-                  <stop offset="50%" stop-color="{t['line_mid']}"/>
-                  <stop offset="100%" stop-color="{t['line_end']}"/>
+              <linearGradient id="bar-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="{t['bar_top']}"/>
+                  <stop offset="55%" stop-color="{t['bar_mid']}"/>
+                  <stop offset="100%" stop-color="{t['bar_bot']}"/>
               </linearGradient>
           </defs>
           <rect x="1.5" y="1.5" rx="12" ry="12" height="247" width="617" fill="{t['bg']}"/>
@@ -738,11 +699,10 @@ jobs:
               </g>
           </g>
 
-          <!-- Contribution chart (Connected Scatter Plot) -->
+          <!-- Contribution chart (Blue Bar Graph) -->
           <g transform="translate(295,62)">
               {grid_lines}
-              <path transform="translate(-30,0)" fill="none" stroke="url(#line-grad)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="{line_path}"/>
-              {scatter_dots}
+              {bar_rects}
               <!-- X axis -->
               <g color="{t['axis']}" transform="translate(-30,{chart_height})" fill="none" font-size="10" text-anchor="middle">
                   <path class="domain" stroke="currentColor" d="M0.5,6V0.5H{chart_width}.5V6"/>
