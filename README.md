@@ -61,17 +61,17 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/progress-card.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/progress-card-light.svg" />
-    <img src="./assets/progress-card.svg" alt="Progress in Last 12 Months" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/progress-card.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/progress-card-light.svg?v=2" />
+    <img src="./assets/progress-card.svg?v=2" alt="Progress in Last 12 Months" width="100%" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/insights-card.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/insights-card-light.svg" />
-    <img src="./assets/insights-card.svg" alt="Activity, Languages and Contribution Pulse" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/insights-card.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/insights-card-light.svg?v=2" />
+    <img src="./assets/insights-card.svg?v=2" alt="Activity, Languages and Contribution Pulse" width="100%" />
   </picture>
 </p>
 

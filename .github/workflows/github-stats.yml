@@ -893,7 +893,7 @@ jobs:
                   "dot": "#38BDF8",
                   "title": "#F0F6FC",
                   "title_accent": "#38BDF8",
-                  "bar_old": "#334155",
+                  "bar_old": "#4B6287",
                   "bar_cur_top": "#38BDF8",
                   "bar_cur_bot": "#2563EB",
                   "label_old": "#8B949E",
@@ -912,7 +912,7 @@ jobs:
                   "dot": "#2563EB",
                   "title": "#111827",
                   "title_accent": "#2563EB",
-                  "bar_old": "#CBD5E1",
+                  "bar_old": "#94A3B8",
                   "bar_cur_top": "#3B82F6",
                   "bar_cur_bot": "#1D4ED8",
                   "label_old": "#64748B",
@@ -1060,6 +1060,7 @@ jobs:
                   "pill_text": "#93C5FD",
                   "text": "#E2E8F0",
                   "muted": "#8B949E",
+                  "track": "#212836",
                   "pulse": ["#1E293B", "#1E3A8A", "#1D4ED8", "#3B82F6", "#38BDF8"],
               },
               "light": {
@@ -1075,6 +1076,7 @@ jobs:
                   "pill_text": "#1D4ED8",
                   "text": "#1E293B",
                   "muted": "#64748B",
+                  "track": "#E2E8F0",
                   "pulse": ["#E2E8F0", "#BFDBFE", "#60A5FA", "#2563EB", "#1D4ED8"],
               },
           }
@@ -1082,40 +1084,36 @@ jobs:
           def render_insights_svg(t):
               w, h, rx = 860, 412, 18
 
-              # Donut legend (5 rows inside left tile)
-              d_legend = ""
+              # Contribution breakdown horizontal bar rows (5 rows inside left tile)
+              d_rows = ""
+              track_x = 122
+              track_w = 200
               for i, (lbl, val, col) in enumerate(zip(labels, values, colors)):
-                  ly = 52 + i * 23
-                  d_legend += (
-                      f'<circle cx="152" cy="{ly}" r="4.5" fill="{col}"/>'
-                      f'<text x="164" y="{ly + 4}" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" fill="{t["muted"]}">{lbl}</text>'
-                      f'<text x="372" y="{ly + 4}" text-anchor="end" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" font-weight="700" fill="{t["text"]}">{val}</text>'
+                  ry = 48 + i * 24
+                  fill_w = max(5.0, val / total * track_w) if val > 0 else 0.0
+                  d_rows += (
+                      f'<circle cx="23" cy="{ry}" r="4" fill="{col}"/>'
+                      f'<text x="34" y="{ry + 4}" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" fill="{t["text"]}">{lbl}</text>'
+                      f'<rect x="{track_x}" y="{ry - 4}" width="{track_w}" height="8" rx="4" fill="{t["track"]}"/>'
                   )
+                  if fill_w > 0:
+                      d_rows += f'<rect x="{track_x}" y="{ry - 4}" width="{fill_w:.1f}" height="8" rx="4" fill="{col}"/>'
+                  d_rows += f'<text x="376" y="{ry + 4}" text-anchor="end" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" font-weight="700" fill="{t["text"]}">{val}</text>'
 
-              # Languages bar & 2-col legend inside right tile
-              l_bar = ""
-              l_off = 0
-              l_bar_w = 356
-              for i, (lang, bc) in enumerate(sorted_langs_all):
-                  pct = bc / total_bytes_all
-                  sw = round(pct * l_bar_w, 2)
-                  col = l_colors.get(lang, d_colors[i % len(d_colors)])
-                  l_bar += f'<rect x="{20 + l_off:.2f}" y="42" width="{sw}" height="9" fill="{col}"/>'
-                  l_off += sw
-
-              l_legend = ""
-              for i, (lang, bc) in enumerate(sorted_langs_all):
+              # Top 5 languages horizontal bar rows (matching telemetry style)
+              l_rows = ""
+              for i, (lang, bc) in enumerate(sorted_langs_all[:5]):
                   pct = bc / total_bytes_all * 100
                   col = l_colors.get(lang, d_colors[i % len(d_colors)])
-                  ci = i % 2
-                  ri = i // 2
-                  lx = 20 + ci * 182
-                  ly = 74 + ri * 23
-                  short_l = lang if len(lang) <= 13 else lang[:12] + "…"
-                  l_legend += (
-                      f'<circle cx="{lx + 5}" cy="{ly}" r="4.5" fill="{col}"/>'
-                      f'<text x="{lx + 16}" y="{ly + 4}" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" fill="{t["text"]}">{short_l}</text>'
-                      f'<text x="{lx + 170}" y="{ly + 4}" text-anchor="end" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="11.5" fill="{t["muted"]}">{pct:.1f}%</text>'
+                  ry = 48 + i * 24
+                  fill_w = max(5.0, pct / 100.0 * track_w)
+                  short_l = lang if len(lang) <= 12 else lang[:11] + "…"
+                  l_rows += (
+                      f'<circle cx="23" cy="{ry}" r="4" fill="{col}"/>'
+                      f'<text x="34" y="{ry + 4}" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" fill="{t["text"]}">{short_l}</text>'
+                      f'<rect x="{track_x}" y="{ry - 4}" width="{track_w}" height="8" rx="4" fill="{t["track"]}"/>'
+                      f'<rect x="{track_x}" y="{ry - 4}" width="{fill_w:.1f}" height="8" rx="4" fill="{col}"/>'
+                      f'<text x="376" y="{ry + 4}" text-anchor="end" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="11.5" fill="{t["muted"]}">{pct:.1f}%</text>'
                   )
 
               # 52-week x 7-day Contribution Pulse Matrix inside bottom tile (804 x 116)
@@ -1168,19 +1166,14 @@ jobs:
           <g transform="translate(28, 90)">
               <rect width="396" height="164" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
               <text x="20" y="26" font-family="'Courier New', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="{t['title_accent']}">CONTRIBUTION MIX</text>
-              {mini_donut}
-              <circle cx="{mini_cx}" cy="{mini_cy}" r="28" fill="{t['tile']}"/>
-              <text x="{mini_cx}" y="{mini_cy + 2}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" fill="{t['text']}">{total}</text>
-              <text x="{mini_cx}" y="{mini_cy + 15}" text-anchor="middle" font-family="'Courier New', Consolas, monospace" font-size="8.5" fill="{t['muted']}">TOTAL</text>
-              {d_legend}
+              {d_rows}
           </g>
 
           <!-- Right Tile: Most Used Languages -->
           <g transform="translate(436, 90)">
               <rect width="396" height="164" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
               <text x="20" y="26" font-family="'Courier New', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="{t['title_accent']}">MOST USED LANGUAGES</text>
-              <g clip-path="url(#lbar-clip)">{l_bar}</g>
-              {l_legend}
+              {l_rows}
           </g>
 
           <!-- Bottom Tile: 52-Week Contribution Pulse -->
