@@ -579,45 +579,20 @@ jobs:
           else:
               x_step = chart_width
 
-          # Build smooth area path
+          # Build connected scatter plot data
           points = []
           for i, w in enumerate(weekly_totals):
               x = i * x_step
-              y = chart_height - (w["count"] / max_weekly * chart_height) if max_weekly > 0 else chart_height
-              points.append((x, y))
-
-          # SVG path for area chart using Catmull-Rom-like curve
-          def catmull_rom_to_bezier(p0, p1, p2, p3, tension=0.5):
-              """Convert 4 Catmull-Rom points to a cubic bezier segment."""
-              d1x = (p2[0] - p0[0]) * tension
-              d1y = (p2[1] - p0[1]) * tension
-              d2x = (p3[0] - p1[0]) * tension
-              d2y = (p3[1] - p1[1]) * tension
-              return (
-                  p1[0] + d1x / 3, p1[1] + d1y / 3,
-                  p2[0] - d2x / 3, p2[1] - d2y / 3,
-                  p2[0], p2[1]
-              )
+              usable_h = chart_height - 10
+              y = (chart_height - 4) - (w["count"] / max_weekly * usable_h) if max_weekly > 0 else (chart_height - 4)
+              points.append((x, y, w["count"]))
 
           if len(points) >= 2:
-              # Build smooth curve path
-              path_parts = [f"M{points[0][0]:.1f},{points[0][1]:.1f}"]
-
-              for i in range(len(points) - 1):
-                  p0 = points[max(i - 1, 0)]
-                  p1 = points[i]
-                  p2 = points[i + 1]
-                  p3 = points[min(i + 2, len(points) - 1)]
-
-                  cp1x, cp1y, cp2x, cp2y, ex, ey = catmull_rom_to_bezier(p0, p1, p2, p3)
-                  path_parts.append(f"C{cp1x:.1f},{cp1y:.1f},{cp2x:.1f},{cp2y:.1f},{ex:.1f},{ey:.1f}")
-
-              curve_path = "".join(path_parts)
-
-              # Close path for fill area
-              area_path = curve_path + f"L{points[-1][0]:.1f},{chart_height}L0,{chart_height}Z"
+              line_path = "M" + " L".join(f"{p[0]:.1f},{p[1]:.1f}" for p in points)
+          elif len(points) == 1:
+              line_path = f"M{points[0][0]:.1f},{points[0][1]:.1f}"
           else:
-              area_path = f"M0,{chart_height}L{chart_width},{chart_height}L{chart_width},{chart_height}L0,{chart_height}Z"
+              line_path = ""
 
           PROFILE_THEMES = {
               "dark": {
@@ -627,7 +602,12 @@ jobs:
                   "icon": "#f8d847",
                   "text": "#a9fef7",
                   "axis": "#a9fef7",
-                  "area": "#ae81ff",
+                  "line_start": "#38BDF8",
+                  "line_mid": "#3B82F6",
+                  "line_end": "#A855F7",
+                  "dot_active": "#22D3EE",
+                  "dot_zero": "#475569",
+                  "grid": "#334155",
               },
               "light": {
                   "bg": "#FFFFFF",
@@ -636,7 +616,12 @@ jobs:
                   "icon": "#D97706",
                   "text": "#1F2328",
                   "axis": "#57606A",
-                  "area": "#7C3AED",
+                  "line_start": "#0284C7",
+                  "line_mid": "#2563EB",
+                  "line_end": "#7C3AED",
+                  "dot_active": "#2563EB",
+                  "dot_zero": "#94A3B8",
+                  "grid": "#E2E8F0",
               },
           }
 
@@ -664,22 +649,38 @@ jobs:
                   </g>
                   """
 
-              # Build y-axis labels
+              # Build y-axis labels + subtle gridlines
               y_axis_labels = ""
+              grid_lines = ""
               num_y_ticks = min(6, max_weekly + 1)
               for i in range(num_y_ticks):
                   val = round(max_weekly * i / (num_y_ticks - 1)) if num_y_ticks > 1 else 0
-                  y = chart_height - (val / max_weekly * chart_height) if max_weekly > 0 else chart_height
+                  y = (chart_height - 4) - (val / max_weekly * (chart_height - 10)) if max_weekly > 0 else (chart_height - 4)
                   y_axis_labels += f"""
               <g transform="translate(0,{y:.1f})">
                   <line stroke="{t['axis']}" x2="6"/>
                   <text fill="{t['axis']}" x="9" dy="0.32em" font-size="10" font-family="sans-serif">{val}</text>
               </g>
               """
+                  if i > 0:
+                      grid_lines += f'<line x1="-30" y1="{y:.1f}" x2="{chart_width - 30}" y2="{y:.1f}" stroke="{t["grid"]}" stroke-dasharray="3 3" stroke-width="1"/>'
+
+              # Build scatter dots
+              scatter_dots = ""
+              for x, y, cnt in points:
+                  if cnt > 0:
+                      scatter_dots += f'<circle cx="{x - 30:.1f}" cy="{y:.1f}" r="3.4" fill="{t["dot_active"]}" stroke="{t["bg"]}" stroke-width="1.3"/>'
+                  else:
+                      scatter_dots += f'<circle cx="{x - 30:.1f}" cy="{y:.1f}" r="1.6" fill="{t["dot_zero"]}" opacity="0.5"/>'
 
               return f"""<svg xmlns="http://www.w3.org/2000/svg" width="620" height="250" viewBox="0 0 620 250">
           <defs>
               {render_border_defs(620, 250, 12)}
+              <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="{t['line_start']}"/>
+                  <stop offset="50%" stop-color="{t['line_mid']}"/>
+                  <stop offset="100%" stop-color="{t['line_end']}"/>
+              </linearGradient>
           </defs>
           <rect x="1.5" y="1.5" rx="12" ry="12" height="247" width="617" fill="{t['bg']}"/>
           {render_border_shade(620, 250, 12)}
@@ -714,14 +715,11 @@ jobs:
               </g>
           </g>
 
-          <!-- Contribution chart -->
+          <!-- Contribution chart (Connected Scatter Plot) -->
           <g transform="translate(295,62)">
-              <clipPath id="gpsc-clip">
-                  <rect x="-30" y="0" width="330" height="{chart_height}"/>
-              </clipPath>
-              <g clip-path="url(#gpsc-clip)">
-                  <path transform="translate(-30,0)" stroke="{t['area']}" fill="{t['area']}" opacity="1" d="{area_path}"/>
-              </g>
+              {grid_lines}
+              <path transform="translate(-30,0)" fill="none" stroke="url(#line-grad)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="{line_path}"/>
+              {scatter_dots}
               <!-- X axis -->
               <g color="{t['axis']}" transform="translate(-30,{chart_height})" fill="none" font-size="10" text-anchor="middle">
                   <path class="domain" stroke="currentColor" d="M0.5,6V0.5H{chart_width}.5V6"/>
