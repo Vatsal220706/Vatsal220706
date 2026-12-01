@@ -37,9 +37,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-stack.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/tech-stack-light.svg" />
-    <img src="./assets/tech-stack.svg" alt="Tech Stack — Bento Grid" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-stack.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/tech-stack-light.svg?v=2" />
+    <img src="./assets/tech-stack.svg?v=2" alt="Tech Stack — Bento Grid" width="100%" />
   </picture>
 </p>
 
