@@ -38,6 +38,10 @@ jobs:
           OUTPUT_PROFILE_LIGHT = "assets/profile-details-light.svg"
           OUTPUT_STREAK = "assets/streak-stats.svg"
           OUTPUT_STREAK_LIGHT = "assets/streak-stats-light.svg"
+          OUTPUT_PROGRESS = "assets/progress-card.svg"
+          OUTPUT_PROGRESS_LIGHT = "assets/progress-card-light.svg"
+          OUTPUT_INSIGHTS = "assets/insights-card.svg"
+          OUTPUT_INSIGHTS_LIGHT = "assets/insights-card-light.svg"
           OUTPUT_LANGS = "assets/top-langs.svg"
           OUTPUT_LANGS_LIGHT = "assets/top-langs-light.svg"
 
@@ -850,6 +854,350 @@ jobs:
           # WRITE ALL SVGs
           # =============================
 
+          # =============================================================
+          #  CARD 5: FULL-WIDTH PROGRESS IN LAST 12 MONTHS
+          # =============================================================
+
+          # Aggregate contributions into the last 12 calendar months ending at now
+          monthly_totals = []
+          month_map = {}
+          for d in all_days:
+              ym = d["date"][:7]
+              month_map[ym] = month_map.get(ym, 0) + d["count"]
+
+          cur_y, cur_m = now.year, now.month
+          for m_back in range(11, -1, -1):
+              m = cur_m - m_back
+              y = cur_y
+              while m <= 0:
+                  m += 12
+                  y -= 1
+              ym_key = f"{y:04d}-{m:02d}"
+              lbl = datetime(y, m, 1).strftime("%b")
+              monthly_totals.append({
+                  "label": lbl,
+                  "count": month_map.get(ym_key, 0),
+                  "is_current": (m_back == 0),
+              })
+
+          max_monthly = max((m["count"] for m in monthly_totals), default=1) or 1
+          active_days = sum(1 for d in all_days if d["count"] > 0)
+          best_day_count = max((d["count"] for d in all_days), default=0)
+
+          PROGRESS_THEMES = {
+              "dark": {
+                  "bg": "#0D1117",
+                  "panel": "#161B22",
+                  "border": "#262C36",
+                  "eyebrow": "#8B949E",
+                  "dot": "#38BDF8",
+                  "title": "#F0F6FC",
+                  "title_accent": "#38BDF8",
+                  "bar_old": "#334155",
+                  "bar_cur_top": "#38BDF8",
+                  "bar_cur_bot": "#2563EB",
+                  "label_old": "#8B949E",
+                  "label_cur": "#38BDF8",
+                  "stat_val": "#F0F6FC",
+                  "stat_accent": "#38BDF8",
+                  "stat_sub": "#8B949E",
+                  "divider": "#262C36",
+                  "grid": "#1E293B",
+              },
+              "light": {
+                  "bg": "#F7F7F5",
+                  "panel": "#FFFFFF",
+                  "border": "#E5E7EB",
+                  "eyebrow": "#6B7280",
+                  "dot": "#2563EB",
+                  "title": "#111827",
+                  "title_accent": "#2563EB",
+                  "bar_old": "#CBD5E1",
+                  "bar_cur_top": "#3B82F6",
+                  "bar_cur_bot": "#1D4ED8",
+                  "label_old": "#64748B",
+                  "label_cur": "#2563EB",
+                  "stat_val": "#111827",
+                  "stat_accent": "#2563EB",
+                  "stat_sub": "#6B7280",
+                  "divider": "#E5E7EB",
+                  "grid": "#E2E8F0",
+              },
+          }
+
+          def render_progress_svg(t):
+              w, h, rx = 860, 314, 18
+              chart_x0 = 34
+              chart_y_bot = 258
+              max_bar_h = 128
+              slot_w = 47
+              bar_w = 33
+
+              bars_svg = ""
+              for i, m in enumerate(monthly_totals):
+                  bx = chart_x0 + i * slot_w
+                  cnt = m["count"]
+                  if cnt > 0:
+                      bh = max(6.0, cnt / max_monthly * max_bar_h)
+                  else:
+                      bh = 3.0
+                  by = chart_y_bot - bh
+                  fill_attr = "url(#cur-month-grad)" if m["is_current"] else t["bar_old"]
+                  lbl_fill = t["label_cur"] if m["is_current"] else t["label_old"]
+                  lbl_weight = "700" if m["is_current"] else "400"
+
+                  bars_svg += f'<rect x="{bx}" y="{by:.1f}" width="{bar_w}" height="{bh:.1f}" rx="5" ry="5" fill="{fill_attr}"/>'
+                  if cnt > 0:
+                      bars_svg += f'<text x="{bx + bar_w / 2:.1f}" y="{by - 6:.1f}" text-anchor="middle" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="11" font-weight="700" fill="{lbl_fill}">{cnt}</text>'
+                  bars_svg += f'<text x="{bx + bar_w / 2:.1f}" y="{chart_y_bot + 18}" text-anchor="middle" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="11.5" font-weight="{lbl_weight}" fill="{lbl_fill}">{m["label"]}</text>'
+
+              cur_streak_sub = current_streak_date if current_streak_date else "No active streak"
+              long_streak_sub = longest_streak_date if longest_streak_date else "—"
+
+              return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+          <defs>
+              {render_border_defs(w, h, rx)}
+              <linearGradient id="cur-month-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="{t['bar_cur_top']}"/>
+                  <stop offset="100%" stop-color="{t['bar_cur_bot']}"/>
+              </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{rx}" ry="{rx}" fill="{t['bg']}"/>
+          {render_border_shade(w, h, rx)}
+
+          <!-- Header -->
+          <rect x="34" y="28" width="9" height="9" rx="2" fill="{t['dot']}"/>
+          <text x="51" y="36" font-family="'Courier New', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{t['eyebrow']}">GITHUB ACTIVITY  ·  ROLLING 12 MONTHS</text>
+          <text x="34" y="74" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="400" fill="{t['title']}">Progress <tspan font-style="italic" fill="{t['title_accent']}">in last 12 months</tspan></text>
+
+          <!-- Baseline -->
+          <line x1="30" y1="{chart_y_bot}" x2="594" y2="{chart_y_bot}" stroke="{t['grid']}" stroke-width="1"/>
+          {bars_svg}
+
+          <!-- Right-side stats divider & panel -->
+          <line x1="616" y1="30" x2="616" y2="{h - 30}" stroke="{t['divider']}" stroke-width="1"/>
+
+          <!-- Total Contributions -->
+          <g transform="translate(642, 34)">
+              <text x="0" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="{t['stat_val']}">{total_contributions}</text>
+              <text x="0" y="45" font-family="'Courier New', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="{t['stat_sub']}">TOTAL CONTRIBUTIONS</text>
+          </g>
+          <line x1="642" y1="96" x2="826" y2="96" stroke="{t['divider']}" stroke-width="1"/>
+
+          <!-- Current Streak -->
+          <g transform="translate(642, 114)">
+              <text x="0" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="{t['stat_accent']}">{current_streak} <tspan font-size="18" font-style="italic">days</tspan></text>
+              <text x="0" y="45" font-family="'Courier New', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="{t['stat_sub']}">CURRENT STREAK</text>
+              <text x="0" y="61" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11.5" fill="{t['stat_sub']}">{cur_streak_sub}</text>
+          </g>
+          <line x1="642" y1="194" x2="826" y2="194" stroke="{t['divider']}" stroke-width="1"/>
+
+          <!-- Longest Streak -->
+          <g transform="translate(642, 212)">
+              <text x="0" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="{t['stat_val']}">{longest_streak} <tspan font-size="18" font-style="italic">days</tspan></text>
+              <text x="0" y="45" font-family="'Courier New', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="{t['stat_sub']}">LONGEST STREAK</text>
+              <text x="0" y="61" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11.5" fill="{t['stat_sub']}">{long_streak_sub}  ·  Peak {best_day_count}/day</text>
+          </g>
+          </svg>
+          """
+
+          svg_progress = render_progress_svg(PROGRESS_THEMES["dark"])
+          svg_progress_light = render_progress_svg(PROGRESS_THEMES["light"])
+
+          # =============================================================
+          #  CARD 6: FULL-WIDTH COMBINED INSIGHTS (DONUT + LANGS + PULSE)
+          # =============================================================
+
+          lang_bytes_all = {}
+          for repo in repos:
+              try:
+                  ld = api(f"https://api.github.com/repos/{USERNAME}/{repo['name']}/languages")
+                  for lang, b in ld.items():
+                      lang_bytes_all[lang] = lang_bytes_all.get(lang, 0) + b
+              except Exception:
+                  pass
+
+          sorted_langs_all = sorted(lang_bytes_all.items(), key=lambda x: x[1], reverse=True)[:8]
+          total_bytes_all = sum(b for _, b in sorted_langs_all) or 1
+
+          l_colors = {
+              "Python":"#3572A5","JavaScript":"#f1e05a","TypeScript":"#2b7489",
+              "Java":"#b07219","C":"#555555","C++":"#f34b7d","C#":"#178600",
+              "Go":"#00ADD8","Rust":"#dea584","Ruby":"#701516","PHP":"#4F5D95",
+              "Swift":"#F05138","Kotlin":"#A97BFF","Dart":"#00B4AB",
+              "HTML":"#e34c26","CSS":"#563d7c","Shell":"#89e051",
+              "Dockerfile":"#384d54","Jupyter Notebook":"#DA5B0B",
+              "SCSS":"#c6538c","Vue":"#41b883","Svelte":"#ff3e00",
+          }
+          d_colors = ["#8B5CF6","#EC4899","#F59E0B","#10B981","#3B82F6","#EF4444","#14B8A6","#F97316"]
+
+          # Mini donut rings for insights card (r=42, cx=78, cy=96)
+          mini_cx, mini_cy, mini_r = 78, 96, 42
+          mini_circ = 2 * math.pi * mini_r
+          mini_circles = []
+          mini_off = 0
+          for val, col in zip(values, colors):
+              seg_l = mini_circ * val / total
+              mini_circles.append(
+                  f'<circle cx="{mini_cx}" cy="{mini_cy}" r="{mini_r}" fill="none" stroke="{col}" '
+                  f'stroke-width="13" stroke-dasharray="{seg_l:.2f} {mini_circ:.2f}" '
+                  f'stroke-dashoffset="-{mini_off:.2f}" transform="rotate(-90 {mini_cx} {mini_cy})"/>'
+              )
+              mini_off += seg_l
+          mini_donut = "".join(mini_circles)
+
+          INSIGHTS_THEMES = {
+              "dark": {
+                  "bg": "#0D1117",
+                  "tile": "#161B22",
+                  "tile_border": "#262C36",
+                  "eyebrow": "#8B949E",
+                  "dot": "#38BDF8",
+                  "title": "#F0F6FC",
+                  "title_accent": "#38BDF8",
+                  "pill_bg": "#172554",
+                  "pill_stroke": "#1D4ED8",
+                  "pill_text": "#93C5FD",
+                  "text": "#E2E8F0",
+                  "muted": "#8B949E",
+                  "pulse": ["#1E293B", "#1E3A8A", "#1D4ED8", "#3B82F6", "#38BDF8"],
+              },
+              "light": {
+                  "bg": "#F7F7F5",
+                  "tile": "#FFFFFF",
+                  "tile_border": "#E5E7EB",
+                  "eyebrow": "#6B7280",
+                  "dot": "#2563EB",
+                  "title": "#111827",
+                  "title_accent": "#2563EB",
+                  "pill_bg": "#EFF6FF",
+                  "pill_stroke": "#BFDBFE",
+                  "pill_text": "#1D4ED8",
+                  "text": "#1E293B",
+                  "muted": "#64748B",
+                  "pulse": ["#E2E8F0", "#BFDBFE", "#60A5FA", "#2563EB", "#1D4ED8"],
+              },
+          }
+
+          def render_insights_svg(t):
+              w, h, rx = 860, 412, 18
+
+              # Donut legend (5 rows inside left tile)
+              d_legend = ""
+              for i, (lbl, val, col) in enumerate(zip(labels, values, colors)):
+                  ly = 52 + i * 23
+                  d_legend += (
+                      f'<circle cx="152" cy="{ly}" r="4.5" fill="{col}"/>'
+                      f'<text x="164" y="{ly + 4}" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" fill="{t["muted"]}">{lbl}</text>'
+                      f'<text x="372" y="{ly + 4}" text-anchor="end" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" font-weight="700" fill="{t["text"]}">{val}</text>'
+                  )
+
+              # Languages bar & 2-col legend inside right tile
+              l_bar = ""
+              l_off = 0
+              l_bar_w = 356
+              for i, (lang, bc) in enumerate(sorted_langs_all):
+                  pct = bc / total_bytes_all
+                  sw = round(pct * l_bar_w, 2)
+                  col = l_colors.get(lang, d_colors[i % len(d_colors)])
+                  l_bar += f'<rect x="{20 + l_off:.2f}" y="42" width="{sw}" height="9" fill="{col}"/>'
+                  l_off += sw
+
+              l_legend = ""
+              for i, (lang, bc) in enumerate(sorted_langs_all):
+                  pct = bc / total_bytes_all * 100
+                  col = l_colors.get(lang, d_colors[i % len(d_colors)])
+                  ci = i % 2
+                  ri = i // 2
+                  lx = 20 + ci * 182
+                  ly = 74 + ri * 23
+                  short_l = lang if len(lang) <= 13 else lang[:12] + "…"
+                  l_legend += (
+                      f'<circle cx="{lx + 5}" cy="{ly}" r="4.5" fill="{col}"/>'
+                      f'<text x="{lx + 16}" y="{ly + 4}" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" fill="{t["text"]}">{short_l}</text>'
+                      f'<text x="{lx + 170}" y="{ly + 4}" text-anchor="end" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="11.5" fill="{t["muted"]}">{pct:.1f}%</text>'
+                  )
+
+              # 52-week x 7-day Contribution Pulse Matrix inside bottom tile (804 x 116)
+              weeks_data = calendar["weeks"][-52:]
+              matrix_svg = ""
+              start_mx = 18
+              start_my = 34
+              cell_sz = 9
+              step_x = 14.8
+              step_y = 10.8
+              for wi, wk in enumerate(weeks_data):
+                  for di, day in enumerate(wk["contributionDays"]):
+                      cnt = day["contributionCount"]
+                      if cnt == 0:
+                          lvl = 0
+                      elif cnt <= 2:
+                          lvl = 1
+                      elif cnt <= 5:
+                          lvl = 2
+                      elif cnt <= 10:
+                          lvl = 3
+                      else:
+                          lvl = 4
+                      mx = start_mx + wi * step_x
+                      my = start_my + di * step_y
+                      matrix_svg += f'<rect x="{mx:.1f}" y="{my:.1f}" width="{cell_sz}" height="{cell_sz}" rx="2" ry="2" fill="{t["pulse"][lvl]}"/>'
+
+              # Legend squares for pulse
+              pulse_leg = ""
+              for li, pcol in enumerate(t["pulse"]):
+                  pulse_leg += f'<rect x="{714 + li * 12}" y="12" width="9" height="9" rx="2" fill="{pcol}"/>'
+
+              return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+          <defs>
+              {render_border_defs(w, h, rx)}
+              <clipPath id="lbar-clip"><rect x="20" y="42" width="{l_bar_w}" height="9" rx="4.5"/></clipPath>
+          </defs>
+          <rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{rx}" ry="{rx}" fill="{t['bg']}"/>
+          {render_border_shade(w, h, rx)}
+
+          <!-- Header -->
+          <rect x="30" y="26" width="9" height="9" rx="2" fill="{t['dot']}"/>
+          <text x="47" y="34" font-family="'Courier New', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{t['eyebrow']}">DEVELOPER TELEMETRY  ·  BREAKDOWN &amp; PULSE</text>
+          <text x="30" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="{t['title']}">Activity, <tspan font-style="italic" fill="{t['title_accent']}">languages &amp; footprint</tspan></text>
+
+          <rect x="612" y="42" width="218" height="26" rx="13" fill="{t['pill_bg']}" stroke="{t['pill_stroke']}" stroke-width="1"/>
+          <text x="721" y="59" text-anchor="middle" font-family="'Courier New', Consolas, monospace" font-size="10.5" font-weight="700" fill="{t['pill_text']}">{repositories} REPOS  ·  {active_days} ACTIVE DAYS</text>
+
+          <!-- Left Tile: Contribution Mix -->
+          <g transform="translate(28, 90)">
+              <rect width="396" height="164" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
+              <text x="20" y="26" font-family="'Courier New', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="{t['title_accent']}">CONTRIBUTION MIX</text>
+              {mini_donut}
+              <circle cx="{mini_cx}" cy="{mini_cy}" r="28" fill="{t['tile']}"/>
+              <text x="{mini_cx}" y="{mini_cy + 2}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" fill="{t['text']}">{total}</text>
+              <text x="{mini_cx}" y="{mini_cy + 15}" text-anchor="middle" font-family="'Courier New', Consolas, monospace" font-size="8.5" fill="{t['muted']}">TOTAL</text>
+              {d_legend}
+          </g>
+
+          <!-- Right Tile: Most Used Languages -->
+          <g transform="translate(436, 90)">
+              <rect width="396" height="164" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
+              <text x="20" y="26" font-family="'Courier New', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="{t['title_accent']}">MOST USED LANGUAGES</text>
+              <g clip-path="url(#lbar-clip)">{l_bar}</g>
+              {l_legend}
+          </g>
+
+          <!-- Bottom Tile: 52-Week Contribution Pulse -->
+          <g transform="translate(28, 268)">
+              <rect width="804" height="118" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
+              <text x="18" y="21" font-family="'Courier New', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="{t['title_accent']}">52-WEEK CONTRIBUTION PULSE</text>
+              <text x="674" y="20" font-family="'Courier New', Consolas, monospace" font-size="10" fill="{t['muted']}">LESS</text>
+              {pulse_leg}
+              <text x="778" y="20" font-family="'Courier New', Consolas, monospace" font-size="10" fill="{t['muted']}">MORE</text>
+              {matrix_svg}
+          </g>
+          </svg>
+          """
+
+          svg_insights = render_insights_svg(INSIGHTS_THEMES["dark"])
+          svg_insights_light = render_insights_svg(INSIGHTS_THEMES["light"])
+
           os.makedirs("assets", exist_ok=True)
 
           with open(OUTPUT_STATS, "w", encoding="utf-8") as f:
@@ -869,6 +1217,18 @@ jobs:
 
           with open(OUTPUT_STREAK_LIGHT, "w", encoding="utf-8") as f:
               f.write(svg_streak_light)
+
+          with open(OUTPUT_PROGRESS, "w", encoding="utf-8") as f:
+              f.write(svg_progress)
+
+          with open(OUTPUT_PROGRESS_LIGHT, "w", encoding="utf-8") as f:
+              f.write(svg_progress_light)
+
+          with open(OUTPUT_INSIGHTS, "w", encoding="utf-8") as f:
+              f.write(svg_insights)
+
+          with open(OUTPUT_INSIGHTS_LIGHT, "w", encoding="utf-8") as f:
+              f.write(svg_insights_light)
 
           print("GitHub statistics updated:")
           print("Commits:", commits)
@@ -1019,6 +1379,350 @@ jobs:
                   f'<text x="20" y="30" font-family="Segoe UI,Ubuntu,sans-serif" font-size="16" font-weight="700" fill="{t["title"]}">Most Used Languages</text>'
                   f'{bar_segs}{legend}</svg>'
               )
+
+          # =============================================================
+          #  CARD 5: FULL-WIDTH PROGRESS IN LAST 12 MONTHS
+          # =============================================================
+
+          # Aggregate contributions into the last 12 calendar months ending at now
+          monthly_totals = []
+          month_map = {}
+          for d in all_days:
+              ym = d["date"][:7]
+              month_map[ym] = month_map.get(ym, 0) + d["count"]
+
+          cur_y, cur_m = now.year, now.month
+          for m_back in range(11, -1, -1):
+              m = cur_m - m_back
+              y = cur_y
+              while m <= 0:
+                  m += 12
+                  y -= 1
+              ym_key = f"{y:04d}-{m:02d}"
+              lbl = datetime(y, m, 1).strftime("%b")
+              monthly_totals.append({
+                  "label": lbl,
+                  "count": month_map.get(ym_key, 0),
+                  "is_current": (m_back == 0),
+              })
+
+          max_monthly = max((m["count"] for m in monthly_totals), default=1) or 1
+          active_days = sum(1 for d in all_days if d["count"] > 0)
+          best_day_count = max((d["count"] for d in all_days), default=0)
+
+          PROGRESS_THEMES = {
+              "dark": {
+                  "bg": "#0D1117",
+                  "panel": "#161B22",
+                  "border": "#262C36",
+                  "eyebrow": "#8B949E",
+                  "dot": "#38BDF8",
+                  "title": "#F0F6FC",
+                  "title_accent": "#38BDF8",
+                  "bar_old": "#334155",
+                  "bar_cur_top": "#38BDF8",
+                  "bar_cur_bot": "#2563EB",
+                  "label_old": "#8B949E",
+                  "label_cur": "#38BDF8",
+                  "stat_val": "#F0F6FC",
+                  "stat_accent": "#38BDF8",
+                  "stat_sub": "#8B949E",
+                  "divider": "#262C36",
+                  "grid": "#1E293B",
+              },
+              "light": {
+                  "bg": "#F7F7F5",
+                  "panel": "#FFFFFF",
+                  "border": "#E5E7EB",
+                  "eyebrow": "#6B7280",
+                  "dot": "#2563EB",
+                  "title": "#111827",
+                  "title_accent": "#2563EB",
+                  "bar_old": "#CBD5E1",
+                  "bar_cur_top": "#3B82F6",
+                  "bar_cur_bot": "#1D4ED8",
+                  "label_old": "#64748B",
+                  "label_cur": "#2563EB",
+                  "stat_val": "#111827",
+                  "stat_accent": "#2563EB",
+                  "stat_sub": "#6B7280",
+                  "divider": "#E5E7EB",
+                  "grid": "#E2E8F0",
+              },
+          }
+
+          def render_progress_svg(t):
+              w, h, rx = 860, 314, 18
+              chart_x0 = 34
+              chart_y_bot = 258
+              max_bar_h = 128
+              slot_w = 47
+              bar_w = 33
+
+              bars_svg = ""
+              for i, m in enumerate(monthly_totals):
+                  bx = chart_x0 + i * slot_w
+                  cnt = m["count"]
+                  if cnt > 0:
+                      bh = max(6.0, cnt / max_monthly * max_bar_h)
+                  else:
+                      bh = 3.0
+                  by = chart_y_bot - bh
+                  fill_attr = "url(#cur-month-grad)" if m["is_current"] else t["bar_old"]
+                  lbl_fill = t["label_cur"] if m["is_current"] else t["label_old"]
+                  lbl_weight = "700" if m["is_current"] else "400"
+
+                  bars_svg += f'<rect x="{bx}" y="{by:.1f}" width="{bar_w}" height="{bh:.1f}" rx="5" ry="5" fill="{fill_attr}"/>'
+                  if cnt > 0:
+                      bars_svg += f'<text x="{bx + bar_w / 2:.1f}" y="{by - 6:.1f}" text-anchor="middle" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="11" font-weight="700" fill="{lbl_fill}">{cnt}</text>'
+                  bars_svg += f'<text x="{bx + bar_w / 2:.1f}" y="{chart_y_bot + 18}" text-anchor="middle" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="11.5" font-weight="{lbl_weight}" fill="{lbl_fill}">{m["label"]}</text>'
+
+              cur_streak_sub = current_streak_date if current_streak_date else "No active streak"
+              long_streak_sub = longest_streak_date if longest_streak_date else "—"
+
+              return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+          <defs>
+              {render_border_defs(w, h, rx)}
+              <linearGradient id="cur-month-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="{t['bar_cur_top']}"/>
+                  <stop offset="100%" stop-color="{t['bar_cur_bot']}"/>
+              </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{rx}" ry="{rx}" fill="{t['bg']}"/>
+          {render_border_shade(w, h, rx)}
+
+          <!-- Header -->
+          <rect x="34" y="28" width="9" height="9" rx="2" fill="{t['dot']}"/>
+          <text x="51" y="36" font-family="'Courier New', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{t['eyebrow']}">GITHUB ACTIVITY  ·  ROLLING 12 MONTHS</text>
+          <text x="34" y="74" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="400" fill="{t['title']}">Progress <tspan font-style="italic" fill="{t['title_accent']}">in last 12 months</tspan></text>
+
+          <!-- Baseline -->
+          <line x1="30" y1="{chart_y_bot}" x2="594" y2="{chart_y_bot}" stroke="{t['grid']}" stroke-width="1"/>
+          {bars_svg}
+
+          <!-- Right-side stats divider & panel -->
+          <line x1="616" y1="30" x2="616" y2="{h - 30}" stroke="{t['divider']}" stroke-width="1"/>
+
+          <!-- Total Contributions -->
+          <g transform="translate(642, 34)">
+              <text x="0" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="{t['stat_val']}">{total_contributions}</text>
+              <text x="0" y="45" font-family="'Courier New', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="{t['stat_sub']}">TOTAL CONTRIBUTIONS</text>
+          </g>
+          <line x1="642" y1="96" x2="826" y2="96" stroke="{t['divider']}" stroke-width="1"/>
+
+          <!-- Current Streak -->
+          <g transform="translate(642, 114)">
+              <text x="0" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="{t['stat_accent']}">{current_streak} <tspan font-size="18" font-style="italic">days</tspan></text>
+              <text x="0" y="45" font-family="'Courier New', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="{t['stat_sub']}">CURRENT STREAK</text>
+              <text x="0" y="61" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11.5" fill="{t['stat_sub']}">{cur_streak_sub}</text>
+          </g>
+          <line x1="642" y1="194" x2="826" y2="194" stroke="{t['divider']}" stroke-width="1"/>
+
+          <!-- Longest Streak -->
+          <g transform="translate(642, 212)">
+              <text x="0" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="{t['stat_val']}">{longest_streak} <tspan font-size="18" font-style="italic">days</tspan></text>
+              <text x="0" y="45" font-family="'Courier New', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="{t['stat_sub']}">LONGEST STREAK</text>
+              <text x="0" y="61" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11.5" fill="{t['stat_sub']}">{long_streak_sub}  ·  Peak {best_day_count}/day</text>
+          </g>
+          </svg>
+          """
+
+          svg_progress = render_progress_svg(PROGRESS_THEMES["dark"])
+          svg_progress_light = render_progress_svg(PROGRESS_THEMES["light"])
+
+          # =============================================================
+          #  CARD 6: FULL-WIDTH COMBINED INSIGHTS (DONUT + LANGS + PULSE)
+          # =============================================================
+
+          lang_bytes_all = {}
+          for repo in repos:
+              try:
+                  ld = api(f"https://api.github.com/repos/{USERNAME}/{repo['name']}/languages")
+                  for lang, b in ld.items():
+                      lang_bytes_all[lang] = lang_bytes_all.get(lang, 0) + b
+              except Exception:
+                  pass
+
+          sorted_langs_all = sorted(lang_bytes_all.items(), key=lambda x: x[1], reverse=True)[:8]
+          total_bytes_all = sum(b for _, b in sorted_langs_all) or 1
+
+          l_colors = {
+              "Python":"#3572A5","JavaScript":"#f1e05a","TypeScript":"#2b7489",
+              "Java":"#b07219","C":"#555555","C++":"#f34b7d","C#":"#178600",
+              "Go":"#00ADD8","Rust":"#dea584","Ruby":"#701516","PHP":"#4F5D95",
+              "Swift":"#F05138","Kotlin":"#A97BFF","Dart":"#00B4AB",
+              "HTML":"#e34c26","CSS":"#563d7c","Shell":"#89e051",
+              "Dockerfile":"#384d54","Jupyter Notebook":"#DA5B0B",
+              "SCSS":"#c6538c","Vue":"#41b883","Svelte":"#ff3e00",
+          }
+          d_colors = ["#8B5CF6","#EC4899","#F59E0B","#10B981","#3B82F6","#EF4444","#14B8A6","#F97316"]
+
+          # Mini donut rings for insights card (r=42, cx=78, cy=96)
+          mini_cx, mini_cy, mini_r = 78, 96, 42
+          mini_circ = 2 * math.pi * mini_r
+          mini_circles = []
+          mini_off = 0
+          for val, col in zip(values, colors):
+              seg_l = mini_circ * val / total
+              mini_circles.append(
+                  f'<circle cx="{mini_cx}" cy="{mini_cy}" r="{mini_r}" fill="none" stroke="{col}" '
+                  f'stroke-width="13" stroke-dasharray="{seg_l:.2f} {mini_circ:.2f}" '
+                  f'stroke-dashoffset="-{mini_off:.2f}" transform="rotate(-90 {mini_cx} {mini_cy})"/>'
+              )
+              mini_off += seg_l
+          mini_donut = "".join(mini_circles)
+
+          INSIGHTS_THEMES = {
+              "dark": {
+                  "bg": "#0D1117",
+                  "tile": "#161B22",
+                  "tile_border": "#262C36",
+                  "eyebrow": "#8B949E",
+                  "dot": "#38BDF8",
+                  "title": "#F0F6FC",
+                  "title_accent": "#38BDF8",
+                  "pill_bg": "#172554",
+                  "pill_stroke": "#1D4ED8",
+                  "pill_text": "#93C5FD",
+                  "text": "#E2E8F0",
+                  "muted": "#8B949E",
+                  "pulse": ["#1E293B", "#1E3A8A", "#1D4ED8", "#3B82F6", "#38BDF8"],
+              },
+              "light": {
+                  "bg": "#F7F7F5",
+                  "tile": "#FFFFFF",
+                  "tile_border": "#E5E7EB",
+                  "eyebrow": "#6B7280",
+                  "dot": "#2563EB",
+                  "title": "#111827",
+                  "title_accent": "#2563EB",
+                  "pill_bg": "#EFF6FF",
+                  "pill_stroke": "#BFDBFE",
+                  "pill_text": "#1D4ED8",
+                  "text": "#1E293B",
+                  "muted": "#64748B",
+                  "pulse": ["#E2E8F0", "#BFDBFE", "#60A5FA", "#2563EB", "#1D4ED8"],
+              },
+          }
+
+          def render_insights_svg(t):
+              w, h, rx = 860, 412, 18
+
+              # Donut legend (5 rows inside left tile)
+              d_legend = ""
+              for i, (lbl, val, col) in enumerate(zip(labels, values, colors)):
+                  ly = 52 + i * 23
+                  d_legend += (
+                      f'<circle cx="152" cy="{ly}" r="4.5" fill="{col}"/>'
+                      f'<text x="164" y="{ly + 4}" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" fill="{t["muted"]}">{lbl}</text>'
+                      f'<text x="372" y="{ly + 4}" text-anchor="end" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" font-weight="700" fill="{t["text"]}">{val}</text>'
+                  )
+
+              # Languages bar & 2-col legend inside right tile
+              l_bar = ""
+              l_off = 0
+              l_bar_w = 356
+              for i, (lang, bc) in enumerate(sorted_langs_all):
+                  pct = bc / total_bytes_all
+                  sw = round(pct * l_bar_w, 2)
+                  col = l_colors.get(lang, d_colors[i % len(d_colors)])
+                  l_bar += f'<rect x="{20 + l_off:.2f}" y="42" width="{sw}" height="9" fill="{col}"/>'
+                  l_off += sw
+
+              l_legend = ""
+              for i, (lang, bc) in enumerate(sorted_langs_all):
+                  pct = bc / total_bytes_all * 100
+                  col = l_colors.get(lang, d_colors[i % len(d_colors)])
+                  ci = i % 2
+                  ri = i // 2
+                  lx = 20 + ci * 182
+                  ly = 74 + ri * 23
+                  short_l = lang if len(lang) <= 13 else lang[:12] + "…"
+                  l_legend += (
+                      f'<circle cx="{lx + 5}" cy="{ly}" r="4.5" fill="{col}"/>'
+                      f'<text x="{lx + 16}" y="{ly + 4}" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" fill="{t["text"]}">{short_l}</text>'
+                      f'<text x="{lx + 170}" y="{ly + 4}" text-anchor="end" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="11.5" fill="{t["muted"]}">{pct:.1f}%</text>'
+                  )
+
+              # 52-week x 7-day Contribution Pulse Matrix inside bottom tile (804 x 116)
+              weeks_data = calendar["weeks"][-52:]
+              matrix_svg = ""
+              start_mx = 18
+              start_my = 34
+              cell_sz = 9
+              step_x = 14.8
+              step_y = 10.8
+              for wi, wk in enumerate(weeks_data):
+                  for di, day in enumerate(wk["contributionDays"]):
+                      cnt = day["contributionCount"]
+                      if cnt == 0:
+                          lvl = 0
+                      elif cnt <= 2:
+                          lvl = 1
+                      elif cnt <= 5:
+                          lvl = 2
+                      elif cnt <= 10:
+                          lvl = 3
+                      else:
+                          lvl = 4
+                      mx = start_mx + wi * step_x
+                      my = start_my + di * step_y
+                      matrix_svg += f'<rect x="{mx:.1f}" y="{my:.1f}" width="{cell_sz}" height="{cell_sz}" rx="2" ry="2" fill="{t["pulse"][lvl]}"/>'
+
+              # Legend squares for pulse
+              pulse_leg = ""
+              for li, pcol in enumerate(t["pulse"]):
+                  pulse_leg += f'<rect x="{714 + li * 12}" y="12" width="9" height="9" rx="2" fill="{pcol}"/>'
+
+              return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+          <defs>
+              {render_border_defs(w, h, rx)}
+              <clipPath id="lbar-clip"><rect x="20" y="42" width="{l_bar_w}" height="9" rx="4.5"/></clipPath>
+          </defs>
+          <rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{rx}" ry="{rx}" fill="{t['bg']}"/>
+          {render_border_shade(w, h, rx)}
+
+          <!-- Header -->
+          <rect x="30" y="26" width="9" height="9" rx="2" fill="{t['dot']}"/>
+          <text x="47" y="34" font-family="'Courier New', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{t['eyebrow']}">DEVELOPER TELEMETRY  ·  BREAKDOWN &amp; PULSE</text>
+          <text x="30" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="{t['title']}">Activity, <tspan font-style="italic" fill="{t['title_accent']}">languages &amp; footprint</tspan></text>
+
+          <rect x="612" y="42" width="218" height="26" rx="13" fill="{t['pill_bg']}" stroke="{t['pill_stroke']}" stroke-width="1"/>
+          <text x="721" y="59" text-anchor="middle" font-family="'Courier New', Consolas, monospace" font-size="10.5" font-weight="700" fill="{t['pill_text']}">{repositories} REPOS  ·  {active_days} ACTIVE DAYS</text>
+
+          <!-- Left Tile: Contribution Mix -->
+          <g transform="translate(28, 90)">
+              <rect width="396" height="164" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
+              <text x="20" y="26" font-family="'Courier New', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="{t['title_accent']}">CONTRIBUTION MIX</text>
+              {mini_donut}
+              <circle cx="{mini_cx}" cy="{mini_cy}" r="28" fill="{t['tile']}"/>
+              <text x="{mini_cx}" y="{mini_cy + 2}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" fill="{t['text']}">{total}</text>
+              <text x="{mini_cx}" y="{mini_cy + 15}" text-anchor="middle" font-family="'Courier New', Consolas, monospace" font-size="8.5" fill="{t['muted']}">TOTAL</text>
+              {d_legend}
+          </g>
+
+          <!-- Right Tile: Most Used Languages -->
+          <g transform="translate(436, 90)">
+              <rect width="396" height="164" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
+              <text x="20" y="26" font-family="'Courier New', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="{t['title_accent']}">MOST USED LANGUAGES</text>
+              <g clip-path="url(#lbar-clip)">{l_bar}</g>
+              {l_legend}
+          </g>
+
+          <!-- Bottom Tile: 52-Week Contribution Pulse -->
+          <g transform="translate(28, 268)">
+              <rect width="804" height="118" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
+              <text x="18" y="21" font-family="'Courier New', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="{t['title_accent']}">52-WEEK CONTRIBUTION PULSE</text>
+              <text x="674" y="20" font-family="'Courier New', Consolas, monospace" font-size="10" fill="{t['muted']}">LESS</text>
+              {pulse_leg}
+              <text x="778" y="20" font-family="'Courier New', Consolas, monospace" font-size="10" fill="{t['muted']}">MORE</text>
+              {matrix_svg}
+          </g>
+          </svg>
+          """
+
+          svg_insights = render_insights_svg(INSIGHTS_THEMES["dark"])
+          svg_insights_light = render_insights_svg(INSIGHTS_THEMES["light"])
 
           os.makedirs("assets", exist_ok=True)
           with open(OUTPUT_LANGS, "w", encoding="utf-8") as f:
