@@ -35,54 +35,56 @@
 
 <h2><img src="./assets/icons/layers.svg" width="20" height="20" align="absmiddle" /> &nbsp;Tech Stack</h2>
 
+<p align="center">
+  <img src="./assets/blue-bar.svg" width="100%" alt="" />
+</p>
+
 <table align="center" width="100%">
   <tr>
-    <td width="50%" align="center">
-      <h4><img src="./assets/icons/code.svg" width="16" height="16" align="absmiddle" /> &nbsp;Programming Languages</h4>
+    <td colspan="3" width="50%" align="center">
+      <h3><img src="./assets/icons/code.svg" width="18" height="18" align="absmiddle" /> &nbsp;Programming Languages</h3>
       <p align="center">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" width="40" height="40" alt="C" />&nbsp;&nbsp;&nbsp;
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" width="40" height="40" alt="C++" />&nbsp;&nbsp;&nbsp;
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="40" height="40" alt="Java" />&nbsp;&nbsp;&nbsp;
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="40" height="40" alt="Python" />&nbsp;&nbsp;&nbsp;
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="40" height="40" alt="JavaScript" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" width="32" height="32" alt="C" />&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" width="32" height="32" alt="C++" />&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="32" height="32" alt="Java" />&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="32" height="32" alt="Python" />&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="32" height="32" alt="JavaScript" />
       </p>
     </td>
-    <td width="50%" align="center">
-      <h4><img src="./assets/icons/cpu.svg" width="16" height="16" align="absmiddle" /> &nbsp;AI / Machine Learning</h4>
+    <td colspan="3" width="50%" align="center">
+      <h3><img src="./assets/icons/cpu.svg" width="18" height="18" align="absmiddle" /> &nbsp;AI / Machine Learning</h3>
       <p align="center">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" width="40" height="40" alt="Pandas" />&nbsp;&nbsp;&nbsp;
-        <img src="https://devicons.io/devicons/icons/seaborn-icon.svg" width="40" height="40" alt="Seaborn" />&nbsp;&nbsp;&nbsp;
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" width="40" height="40" alt="OpenCV" />&nbsp;&nbsp;&nbsp;
-        <img src="https://cdn.simpleicons.org/scikitlearn/F7931E" width="40" height="40" alt="Scikit-learn" />
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <h4><img src="./assets/icons/palette.svg" width="16" height="16" align="absmiddle" /> &nbsp;Frontend Development</h4>
-      <p align="center">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="40" height="40" alt="HTML5" />&nbsp;&nbsp;&nbsp;
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="40" height="40" alt="CSS3" />
-      </p>
-    </td>
-    <td width="50%" align="center">
-      <h4><img src="./assets/icons/database.svg" width="16" height="16" align="absmiddle" /> &nbsp;Databases</h4>
-      <p align="center">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" width="40" height="40" alt="MongoDB" />&nbsp;&nbsp;&nbsp;
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="40" height="40" alt="PostgreSQL" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" width="32" height="32" alt="Pandas" />&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="https://devicons.io/devicons/icons/seaborn-icon.svg" width="32" height="32" alt="Seaborn" />&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" width="32" height="32" alt="OpenCV" />&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.simpleicons.org/scikitlearn/F7931E" width="32" height="32" alt="Scikit-learn" />
       </p>
     </td>
   </tr>
   <tr>
-    <td colspan="2" align="center">
-      <h4><img src="./assets/icons/wrench.svg" width="16" height="16" align="absmiddle" /> &nbsp;Tools &amp; Platforms</h4>
+    <td colspan="2" width="33.3%" align="center">
+      <h3><img src="./assets/icons/palette.svg" width="18" height="18" align="absmiddle" /> &nbsp;Frontend</h3>
       <p align="center">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="40" height="40" alt="Linux" />&nbsp;&nbsp;&nbsp;
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="40" height="40" alt="Git" />&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="32" height="32" alt="HTML5" />&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="32" height="32" alt="CSS3" />
+      </p>
+    </td>
+    <td colspan="2" width="33.3%" align="center">
+      <h3><img src="./assets/icons/database.svg" width="18" height="18" align="absmiddle" /> &nbsp;Databases</h3>
+      <p align="center">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" width="32" height="32" alt="MongoDB" />&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="32" height="32" alt="PostgreSQL" />
+      </p>
+    </td>
+    <td colspan="2" width="33.3%" align="center">
+      <h3><img src="./assets/icons/wrench.svg" width="18" height="18" align="absmiddle" /> &nbsp;Tools</h3>
+      <p align="center">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="32" height="32" alt="Linux" />&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="32" height="32" alt="Git" />&nbsp;&nbsp;&nbsp;&nbsp;
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/github/FFFFFF" />
           <source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/github/181717" />
-          <img src="https://cdn.simpleicons.org/github/181717" width="40" height="40" alt="GitHub" />
+          <img src="https://cdn.simpleicons.org/github/181717" width="32" height="32" alt="GitHub" />
         </picture>
       </p>
     </td>
