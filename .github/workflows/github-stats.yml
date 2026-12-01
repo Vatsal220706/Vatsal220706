@@ -1148,7 +1148,6 @@ jobs:
               return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
           <defs>
               {render_border_defs(w, h, rx)}
-              <clipPath id="lbar-clip"><rect x="20" y="42" width="{l_bar_w}" height="9" rx="4.5"/></clipPath>
           </defs>
           <rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{rx}" ry="{rx}" fill="{t['bg']}"/>
           {render_border_shade(w, h, rx)}
