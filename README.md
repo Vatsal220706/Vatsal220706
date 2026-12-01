@@ -7,26 +7,21 @@
     </picture>
   </a>
 </p>
-# 👋 Hi, I'm Vatsal Jaroli
-
-### 💻 Web Development — Currently Learning | 🎓 B.Tech CSE Student | 🤖 AI/ML Enthusiast
 
 <p align="center">
   <img 
-  src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=24&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&width=780&lines=Open+Source+Contributor;Web+Development+-+Currently+Learning;DSA+Learner;AI%2FML+Learner"
-  alt="Typing SVG"
-/>
+    src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=24&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&width=780&lines=Open+Source+Contributor;Web+Development+-+Currently+Learning;DSA+Learner;AI%2FML+Learner"
+    alt="Typing SVG"
+  />
 </p>
 
-I'm a **3rd-year B.Tech Computer Science Engineering student** and a **Frontend Engineer** passionate about building practical, user-focused applications and continuously improving my problem-solving skills.
-
-🔭 Currently working on **Spandan**, an **open-source project by IIT Ropar**.
-
-🌱 Currently learning **DSA, Web Development, and AI/ML**.
+<p align="center">
+  <b>3rd-year B.Tech Computer Science Engineering student</b> &amp; <b>Frontend Engineer</b> passionate about building practical, user-focused applications, contributing to <b>Spandan</b> (IIT Ropar), and exploring <b>DSA, Web Development, and AI/ML</b>.
+</p>
 
 ---
 
-## 🚀 Currently Working On
+<h2><img src="./assets/icons/rocket.svg" width="20" height="20" align="absmiddle" /> &nbsp;Currently Working On</h2>
 
 <p align="center">
   <picture>
@@ -38,63 +33,77 @@ I'm a **3rd-year B.Tech Computer Science Engineering student** and a **Frontend 
 
 ---
 
-# 🛠️ Tech Stack
+<h2><img src="./assets/icons/layers.svg" width="20" height="20" align="absmiddle" /> &nbsp;Tech Stack</h2>
 
-## 💻 Programming Languages
-
-<p align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" width="40" height="40" alt="C" style="margin-right: 50px;"/>&nbsp; &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" width="40" height="40" alt="C++" style="margin-right: 50px;"/>&nbsp; &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="40" height="40" alt="Java" style="margin-right: 50px;"/>&nbsp; &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="40" height="40" alt="Python" style="margin-right: 50px;"/>&nbsp; &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="40" height="40" alt="JavaScript"/>&nbsp; &nbsp;
-</p>
-
-## 🎨 Frontend Development
-
-<p align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="40" height="40" alt="HTML5" style="margin-right: 30px;"/>&nbsp; &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="40" height="40" alt="CSS3"/>&nbsp; &nbsp;
-</p>
-
-## 🤖 AI / Machine Learning
-
-<p align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" width="40" height="40" alt="Pandas" style="margin-right: 30px;"/>&nbsp; &nbsp;
-  <img src="https://devicons.io/devicons/icons/seaborn-icon.svg" width="40" height="40" alt="Seaborn" style="margin-right: 30px;"/>&nbsp; &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" width="40" height="40" alt="OpenCV" style="margin-right: 30px;"/>&nbsp; &nbsp;
-  <img src="https://cdn.simpleicons.org/scikitlearn/F7931E" width="40" height="40" alt="Scikit-learn"/>&nbsp; &nbsp;
-</p>
-
-## 🗄️ Databases
-
-<p align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" width="40" height="40" alt="MongoDB" style="margin-right: 30px;"/>&nbsp; &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="40" height="40" alt="PostgreSQL"/>&nbsp; &nbsp;
-</p>
-
-## ⚙️ Tools & Other
-
-<p align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="40" height="40" alt="Linux" style="margin-right: 30px;"/>&nbsp; &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="40" height="40" alt="Git" style="margin-right: 30px;"/>&nbsp; &nbsp;
-  <img src="https://devicons.io/devicons/icons/github-icon.svg" background-color=white width="40" height="40" alt="GitHub"/>&nbsp; &nbsp;
-</p>
+<table align="center" width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <h4><img src="./assets/icons/code.svg" width="16" height="16" align="absmiddle" /> &nbsp;Programming Languages</h4>
+      <p align="center">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" width="40" height="40" alt="C" />&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" width="40" height="40" alt="C++" />&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="40" height="40" alt="Java" />&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="40" height="40" alt="Python" />&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="40" height="40" alt="JavaScript" />
+      </p>
+    </td>
+    <td width="50%" align="center">
+      <h4><img src="./assets/icons/cpu.svg" width="16" height="16" align="absmiddle" /> &nbsp;AI / Machine Learning</h4>
+      <p align="center">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" width="40" height="40" alt="Pandas" />&nbsp;&nbsp;&nbsp;
+        <img src="https://devicons.io/devicons/icons/seaborn-icon.svg" width="40" height="40" alt="Seaborn" />&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" width="40" height="40" alt="OpenCV" />&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.simpleicons.org/scikitlearn/F7931E" width="40" height="40" alt="Scikit-learn" />
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <h4><img src="./assets/icons/palette.svg" width="16" height="16" align="absmiddle" /> &nbsp;Frontend Development</h4>
+      <p align="center">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="40" height="40" alt="HTML5" />&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="40" height="40" alt="CSS3" />
+      </p>
+    </td>
+    <td width="50%" align="center">
+      <h4><img src="./assets/icons/database.svg" width="16" height="16" align="absmiddle" /> &nbsp;Databases</h4>
+      <p align="center">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" width="40" height="40" alt="MongoDB" />&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="40" height="40" alt="PostgreSQL" />
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <h4><img src="./assets/icons/wrench.svg" width="16" height="16" align="absmiddle" /> &nbsp;Tools &amp; Platforms</h4>
+      <p align="center">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="40" height="40" alt="Linux" />&nbsp;&nbsp;&nbsp;
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="40" height="40" alt="Git" />&nbsp;&nbsp;&nbsp;
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/github/FFFFFF" />
+          <source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/github/181717" />
+          <img src="https://cdn.simpleicons.org/github/181717" width="40" height="40" alt="GitHub" />
+        </picture>
+      </p>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 📚 Currently Learning
+<h2><img src="./assets/icons/book.svg" width="20" height="20" align="absmiddle" /> &nbsp;Currently Learning</h2>
 
 <p align="center">
-
-|      🧩 DSA     |    🌐 Web Development   |    🤖 AI / ML    | 🌍 Open Source |
-| :-------------: | :---------------------: | :--------------: | :------------: |
-| Problem Solving |   Frontend Development  | Machine Learning |  Contributions |
-|    Algorithms   | Modern Web Technologies |  Computer Vision |  Collaboration |
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/learning.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/learning-light.svg" />
+    <img src="./assets/learning.svg" alt="Currently Learning — Bento Strip" width="100%" />
+  </picture>
 </p>
+
 ---
-<h2 align="center">📊 GitHub Statistics</h2>
+
+<h2 align="center"><img src="./assets/icons/chart.svg" width="20" height="20" align="absmiddle" /> &nbsp;GitHub Statistics</h2>
 
 <p align="center">
   <picture>
@@ -122,24 +131,19 @@ I'm a **3rd-year B.Tech Computer Science Engineering student** and a **Frontend 
   </picture>
 </p>
 
-
-
 ---
-<h2 align="center"> 🌐 Connect With Me</h2>
-<!-- ## 🌐 Connect With Me -->
+
+<h2 align="center"><img src="./assets/icons/globe.svg" width="20" height="20" align="absmiddle" /> &nbsp;Connect With Me</h2>
 
 <p align="center">
-
   <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jaroli22vatsal@gmail.com" target="_blank">
     <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/>
   </a>
   &nbsp;
-  
   <a href="https://www.linkedin.com/in/vatsal-jaroli-b268373ab/">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
   </a>
   &nbsp;
-  
   <a href="https://github.com/Vatsal220706">
     <img src="https://img.shields.io/badge/GitHub-FFFFFF?style=for-the-badge&logo=github&logoColor=181717" alt="GitHub"/>
   </a>
@@ -148,9 +152,9 @@ I'm a **3rd-year B.Tech Computer Science Engineering student** and a **Frontend 
 ---
 
 <p align="center">
-  💡 <i>Always learning. Always building. Always improving.</i>
+  <i>Always learning. Always building. Always improving.</i>
 </p>
 
 <p align="center">
-  ⭐ Thanks for visiting my profile!
+  Thanks for visiting my profile!
 </p>
