@@ -580,12 +580,35 @@ jobs:
               x_step = chart_width
 
           # Build connected scatter plot data
-          points = []
+          # Only drop to 0 when there is a gap of a complete month (4+ consecutive zero weeks);
+          # shorter gaps (< 4 weeks) connect active points directly without dipping to 0.
+          raw_points = []
           for i, w in enumerate(weekly_totals):
               x = i * x_step
               usable_h = chart_height - 10
               y = (chart_height - 4) - (w["count"] / max_weekly * usable_h) if max_weekly > 0 else (chart_height - 4)
-              points.append((x, y, w["count"]))
+              raw_points.append((x, y, w["count"]))
+
+          points = []
+          n_raw = len(raw_points)
+          idx_p = 0
+          while idx_p < n_raw:
+              x, y, cnt = raw_points[idx_p]
+              if cnt > 0:
+                  points.append((x, y, cnt))
+                  idx_p += 1
+              else:
+                  # Measure contiguous run of zero-contribution weeks
+                  run_end = idx_p
+                  while run_end < n_raw and raw_points[run_end][2] == 0:
+                      run_end += 1
+                  run_len = run_end - idx_p
+                  is_leading = (idx_p == 0)
+                  # Keep 0s for leading baseline or full-month+ gaps (4+ weeks)
+                  if is_leading or run_len >= 4:
+                      for k in range(idx_p, run_end):
+                          points.append(raw_points[k])
+                  idx_p = run_end
 
           if len(points) >= 2:
               line_path = "M" + " L".join(f"{p[0]:.1f},{p[1]:.1f}" for p in points)
