@@ -1082,7 +1082,7 @@ jobs:
           }
 
           def render_insights_svg(t):
-              w, h, rx = 860, 434, 18
+              w, h, rx = 860, 438, 18
 
               # Contribution breakdown horizontal bar rows (5 rows inside left tile)
               d_rows = ""
@@ -1173,8 +1173,8 @@ jobs:
                       my = start_my + r_idx * step_y
                       matrix_svg += f'<rect x="{mx:.1f}" y="{my:.1f}" width="{cell_sz:.2f}" height="{cell_sz:.2f}" rx="2.2" ry="2.2" fill="{t["pulse"][lvl]}"/>'
                   lbl_x = cur_mx + mb_w / 2.0
-                  lbl_y = start_my + 7 * step_y + 13
-                  matrix_svg += f'<text x="{lbl_x:.1f}" y="{lbl_y:.1f}" text-anchor="middle" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="10.5" fill="{t["muted"]}">{mb["label"]}</text>'
+                  lbl_y = start_my + 7 * step_y + 15
+                  matrix_svg += f'<text x="{lbl_x:.1f}" y="{lbl_y:.1f}" text-anchor="middle" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" font-weight="600" fill="{t["muted"]}">{mb["label"]}</text>'
                   cur_mx += mb_w + m_gap
 
               # Legend squares for pulse
@@ -1213,7 +1213,7 @@ jobs:
 
           <!-- Bottom Tile: 12-Month Contribution Pulse -->
           <g transform="translate(28, 268)">
-              <rect width="804" height="140" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
+              <rect width="804" height="144" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
               <text x="18" y="21" font-family="'Courier New', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="{t['title_accent']}">52-WEEK CONTRIBUTION PULSE</text>
               <text x="674" y="20" font-family="'Courier New', Consolas, monospace" font-size="10" fill="{t['muted']}">LESS</text>
               {pulse_leg}
