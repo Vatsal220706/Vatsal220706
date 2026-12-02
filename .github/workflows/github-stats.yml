@@ -1082,7 +1082,7 @@ jobs:
           }
 
           def render_insights_svg(t):
-              w, h, rx = 860, 412, 18
+              w, h, rx = 860, 422, 18
 
               # Contribution breakdown horizontal bar rows (5 rows inside left tile)
               d_rows = ""
@@ -1115,17 +1115,30 @@ jobs:
                   if i < len(top5_langs) - 1:
                       l_rows += f'<line x1="22" y1="{ry + 7}" x2="374" y2="{ry + 7}" stroke="{t["tile_border"]}" stroke-width="1"/>'
 
-              # 52-week x 7-day Contribution Pulse Matrix inside bottom tile (804 x 116)
-              weeks_data = calendar["weeks"][-52:]
-              matrix_svg = ""
-              start_mx = 18
-              start_my = 34
-              cell_sz = 9
-              step_x = 14.8
-              step_y = 10.8
-              for wi, wk in enumerate(weeks_data):
-                  for di, day in enumerate(wk["contributionDays"]):
-                      cnt = day["contributionCount"]
+              # Month-separated 12-month Contribution Pulse Matrix inside bottom tile (804 x 128)
+              day_count_map = {d["date"]: d["count"] for d in all_days}
+              month_blocks = []
+              cur_y, cur_m = now.year, now.month
+              for m_back in range(11, -1, -1):
+                  m = cur_m - m_back
+                  y = cur_y
+                  while m <= 0:
+                      m += 12
+                      y -= 1
+                  first_d = datetime(y, m, 1)
+                  next_m = datetime(y + (m // 12), (m % 12) + 1, 1)
+                  n_days = (next_m - first_d).days
+                  start_row = (first_d.weekday() + 1) % 7  # Sun=0 .. Sat=6
+                  n_cols = ((start_row + n_days - 1) // 7) + 1
+                  cells = []
+                  for d_num in range(1, n_days + 1):
+                      ds = f"{y:04d}-{m:02d}-{d_num:02d}"
+                      if ds > today_str:
+                          continue
+                      pos = start_row + (d_num - 1)
+                      c_idx = pos // 7
+                      r_idx = pos % 7
+                      cnt = day_count_map.get(ds, 0)
                       if cnt == 0:
                           lvl = 0
                       elif cnt <= 2:
@@ -1136,9 +1149,31 @@ jobs:
                           lvl = 3
                       else:
                           lvl = 4
-                      mx = start_mx + wi * step_x
-                      my = start_my + di * step_y
-                      matrix_svg += f'<rect x="{mx:.1f}" y="{my:.1f}" width="{cell_sz}" height="{cell_sz}" rx="2" ry="2" fill="{t["pulse"][lvl]}"/>'
+                      cells.append((c_idx, r_idx, lvl))
+                  month_blocks.append({
+                      "label": first_d.strftime("%b"),
+                      "n_cols": n_cols,
+                      "cells": cells,
+                  })
+
+              cell_sz = 8.2
+              step_x = 10.2
+              step_y = 10.2
+              m_gap = 10.0
+              total_grid_w = sum(mb["n_cols"] * step_x - (step_x - cell_sz) for mb in month_blocks) + (len(month_blocks) - 1) * m_gap
+              cur_mx = (804.0 - total_grid_w) / 2.0
+              start_my = 34.0
+              matrix_svg = ""
+              for mb in month_blocks:
+                  mb_w = mb["n_cols"] * step_x - (step_x - cell_sz)
+                  for c_idx, r_idx, lvl in mb["cells"]:
+                      mx = cur_mx + c_idx * step_x
+                      my = start_my + r_idx * step_y
+                      matrix_svg += f'<rect x="{mx:.1f}" y="{my:.1f}" width="{cell_sz}" height="{cell_sz}" rx="1.8" ry="1.8" fill="{t["pulse"][lvl]}"/>'
+                  lbl_x = cur_mx + mb_w / 2.0
+                  lbl_y = start_my + 7 * step_y + 12
+                  matrix_svg += f'<text x="{lbl_x:.1f}" y="{lbl_y:.1f}" text-anchor="middle" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="10" fill="{t["muted"]}">{mb["label"]}</text>'
+                  cur_mx += mb_w + m_gap
 
               # Legend squares for pulse
               pulse_leg = ""
@@ -1174,9 +1209,9 @@ jobs:
               {l_rows}
           </g>
 
-          <!-- Bottom Tile: 52-Week Contribution Pulse -->
+          <!-- Bottom Tile: 12-Month Contribution Pulse -->
           <g transform="translate(28, 268)">
-              <rect width="804" height="118" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
+              <rect width="804" height="128" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
               <text x="18" y="21" font-family="'Courier New', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="{t['title_accent']}">52-WEEK CONTRIBUTION PULSE</text>
               <text x="674" y="20" font-family="'Courier New', Consolas, monospace" font-size="10" fill="{t['muted']}">LESS</text>
               {pulse_leg}

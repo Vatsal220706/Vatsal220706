@@ -69,9 +69,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/insights-card.svg?v=3" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/insights-card-light.svg?v=3" />
-    <img src="./assets/insights-card.svg?v=3" alt="Activity, Languages and Contribution Pulse" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/insights-card.svg?v=4" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/insights-card-light.svg?v=4" />
+    <img src="./assets/insights-card.svg?v=4" alt="Activity, Languages and Contribution Pulse" width="100%" />
   </picture>
 </p>
 
