@@ -59,9 +59,9 @@
 
 <!-- Current Streak -->
 <g transform="translate(642, 114)">
-    <text x="0" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="#38BDF8">5 <tspan font-size="18" font-style="italic">days</tspan></text>
+    <text x="0" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="#38BDF8">0 <tspan font-size="18" font-style="italic">days</tspan></text>
     <text x="0" y="45" font-family="'Courier New', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#8B949E">CURRENT STREAK</text>
-    <text x="0" y="61" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11.5" fill="#8B949E">Nov 28 - Dec 02</text>
+    <text x="0" y="61" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11.5" fill="#8B949E">No active streak</text>
 </g>
 <line x1="642" y1="194" x2="826" y2="194" stroke="#262C36" stroke-width="1"/>
 
