@@ -40,21 +40,21 @@
     <rect width="398" height="112" rx="12" fill="#161B22" stroke="#262C36" stroke-width="1"/>
     <rect x="18" y="20" width="9" height="9" rx="2.5" fill="#3B82F6"/>
     <text x="35" y="29.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.6" fill="#93C5FD">PROGRAMMING LANGUAGES</text>
-    <rect x="18" y="54" width="42" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="30" cy="71" r="2.8" fill="#3B82F6"/>
-    <text x="39" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">C</text>
-    <rect x="70" y="54" width="54" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="82" cy="71" r="2.8" fill="#3B82F6"/>
-    <text x="91" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">C++</text>
-    <rect x="134" y="54" width="58" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="146" cy="71" r="2.8" fill="#3B82F6"/>
-    <text x="155" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Java</text>
-    <rect x="202" y="54" width="72" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="214" cy="71" r="2.8" fill="#3B82F6"/>
-    <text x="223" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Python</text>
-    <rect x="284" y="54" width="94" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="296" cy="71" r="2.8" fill="#3B82F6"/>
-    <text x="305" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">JavaScript</text>
+    <rect x="16" y="54" width="46" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(24, 64)"><polygon points="7,0.5 13,4 13,10 7,13.5 1,10 1,4" fill="#283593"/><path d="M9.6,5.2 A3.2,3.2 0 1,0 9.6,8.8" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/></g>
+    <text x="42" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">C</text>
+    <rect x="68" y="54" width="58" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(76, 64)"><polygon points="7,0.5 13,4 13,10 7,13.5 1,10 1,4" fill="#00599C"/><path d="M7.2,5.3 A2.5,2.5 0 1,0 7.2,8.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/><path d="M8.6,7 H10.6 M9.6,6 V8 M11.3,7 H13.3 M12.3,6 V8" stroke="#FFFFFF" stroke-width="1.15" stroke-linecap="round"/></g>
+    <text x="94" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">C++</text>
+    <rect x="132" y="54" width="62" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(140, 64)"><path d="M5.5,4.2 C4.8,3.2 6.6,2.3 5.7,1.1 M8.2,4.2 C7.5,3.2 9.3,2.3 8.4,1.1" fill="none" stroke="#3B82F6" stroke-width="1.25" stroke-linecap="round"/><path d="M3.2,5.8 H10.2 V9.2 A3.5,3.5 0 0,1 3.2,9.2 Z" fill="#EA580C"/><path d="M10.2,6.4 H11.5 A1.3,1.3 0 0,1 11.5,8.8 H10.2" fill="none" stroke="#EA580C" stroke-width="1.2"/><line x1="2.8" y1="12.6" x2="10.8" y2="12.6" stroke="#3B82F6" stroke-width="1.3" stroke-linecap="round"/></g>
+    <text x="158" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Java</text>
+    <rect x="200" y="54" width="76" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(208, 64)"><path d="M7,1 C4.4,1 4.6,2.2 4.6,2.2 L4.6,3.5 H7.2 V4 H3.5 C3.5,4 1.5,3.8 1.5,6.8 C1.5,9.8 3.2,9.6 3.2,9.6 H4.3 V8.2 C4.3,8.2 4.2,6.5 6,6.5 H8.6 C8.6,6.5 10.1,6.5 10.1,5 V2.5 C10.1,2.5 10.3,1 7,1 Z" fill="#3776AB"/><circle cx="5.7" cy="2.3" r="0.6" fill="#FFFFFF"/><path d="M7,13 C9.6,13 9.4,11.8 9.4,11.8 L9.4,10.5 H6.8 V10 H10.5 C10.5,10 12.5,10.2 12.5,7.2 C12.5,4.2 10.8,4.4 10.8,4.4 H9.7 V5.8 C9.7,5.8 9.8,7.5 8,7.5 H5.4 C5.4,7.5 3.9,7.5 3.9,9 V11.5 C3.9,11.5 3.7,13 7,13 Z" fill="#FFD43B"/><circle cx="8.3" cy="11.7" r="0.6" fill="#FFFFFF"/></g>
+    <text x="226" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Python</text>
+    <rect x="282" y="54" width="100" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(290, 64)"><rect x="1" y="1" width="12" height="12" rx="2.2" fill="#F7DF1E"/><text x="7.3" y="10.6" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="7.2" font-weight="800" fill="#1E293B">JS</text></g>
+    <text x="308" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">JavaScript</text>
   </g>
 
   <!-- ROW 1 RIGHT: AI / MACHINE LEARNING -->
@@ -62,18 +62,18 @@
     <rect width="398" height="112" rx="12" fill="#161B22" stroke="#262C36" stroke-width="1"/>
     <rect x="18" y="20" width="9" height="9" rx="2.5" fill="#3B82F6"/>
     <text x="35" y="29.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.6" fill="#93C5FD">AI / MACHINE LEARNING</text>
-    <rect x="18" y="54" width="74" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="30" cy="71" r="2.8" fill="#3B82F6"/>
-    <text x="39" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Pandas</text>
-    <rect x="102" y="54" width="80" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="114" cy="71" r="2.8" fill="#3B82F6"/>
-    <text x="123" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Seaborn</text>
-    <rect x="192" y="54" width="78" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="204" cy="71" r="2.8" fill="#3B82F6"/>
-    <text x="213" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">OpenCV</text>
-    <rect x="280" y="54" width="100" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="292" cy="71" r="2.8" fill="#3B82F6"/>
-    <text x="301" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Scikit-learn</text>
+    <rect x="16" y="54" width="78" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(24, 64)"><rect x="2.2" y="2.5" width="1.8" height="4.2" rx="0.6" fill="#E2E8F0"/><rect x="2.2" y="7.6" width="1.8" height="1.6" rx="0.5" fill="#FFCA00"/><rect x="2.2" y="10" width="1.8" height="2.5" rx="0.6" fill="#E2E8F0"/><rect x="5.2" y="1" width="1.8" height="10.5" rx="0.6" fill="#E2E8F0"/><rect x="8.2" y="5" width="1.8" height="1.6" rx="0.5" fill="#E70488"/><rect x="8.2" y="7.4" width="1.8" height="4.5" rx="0.6" fill="#E2E8F0"/><rect x="11.2" y="2" width="1.8" height="10.5" rx="0.6" fill="#E2E8F0"/></g>
+    <text x="42" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Pandas</text>
+    <rect x="100" y="54" width="84" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(108, 64)"><circle cx="7" cy="7" r="6" fill="#3B82F6" fill-opacity="0.22" stroke="#60A5FA" stroke-width="1.1"/><path d="M2.2,8.5 Q4.8,5.8 7.4,7.8 T12.2,6.2" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/><path d="M2.5,10.5 Q5.4,8.2 8.2,9.8 T11.8,8.8" fill="none" stroke="#2563EB" stroke-width="1.4" stroke-linecap="round"/></g>
+    <text x="126" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Seaborn</text>
+    <rect x="190" y="54" width="82" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(198, 64)"><path d="M7,1.5 A2.2,2.2 0 1,1 5.1,4.8" fill="none" stroke="#EF4444" stroke-width="1.9" stroke-linecap="round"/><path d="M3.8,7.5 A2.2,2.2 0 1,1 3.8,11.9" fill="none" stroke="#22C55E" stroke-width="1.9" stroke-linecap="round"/><path d="M10.2,7.5 A2.2,2.2 0 1,0 10.2,11.9" fill="none" stroke="#3B82F6" stroke-width="1.9" stroke-linecap="round"/></g>
+    <text x="216" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">OpenCV</text>
+    <rect x="278" y="54" width="104" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(286, 64)"><circle cx="5.2" cy="7.5" r="4.2" fill="none" stroke="#3B82F6" stroke-width="1.7"/><circle cx="8.8" cy="6.5" r="3.8" fill="none" stroke="#F59E0B" stroke-width="1.7"/></g>
+    <text x="304" y="75.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Scikit-learn</text>
   </g>
 
   <!-- ROW 2 LEFT: FRONTEND -->
@@ -81,12 +81,12 @@
     <rect width="260" height="108" rx="12" fill="#161B22" stroke="#262C36" stroke-width="1"/>
     <rect x="18" y="20" width="9" height="9" rx="2.5" fill="#3B82F6"/>
     <text x="35" y="29.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.6" fill="#93C5FD">FRONTEND</text>
-    <rect x="18" y="52" width="74" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="30" cy="69" r="2.8" fill="#3B82F6"/>
-    <text x="39" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">HTML5</text>
-    <rect x="102" y="52" width="66" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="114" cy="69" r="2.8" fill="#3B82F6"/>
-    <text x="123" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">CSS3</text>
+    <rect x="18" y="52" width="78" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(26, 62)"><polygon points="1.8,1.2 12.2,1.2 11.2,11.4 7,12.8 2.8,11.4" fill="#E34F26"/><text x="7" y="9.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="8.2" font-weight="800" fill="#FFFFFF">5</text></g>
+    <text x="44" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">HTML5</text>
+    <rect x="106" y="52" width="70" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(114, 62)"><polygon points="1.8,1.2 12.2,1.2 11.2,11.4 7,12.8 2.8,11.4" fill="#1572B6"/><text x="7" y="9.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="8.2" font-weight="800" fill="#FFFFFF">3</text></g>
+    <text x="132" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">CSS3</text>
   </g>
 
   <!-- ROW 2 CENTER: DATABASES -->
@@ -94,12 +94,12 @@
     <rect width="260" height="108" rx="12" fill="#161B22" stroke="#262C36" stroke-width="1"/>
     <rect x="18" y="20" width="9" height="9" rx="2.5" fill="#3B82F6"/>
     <text x="35" y="29.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.6" fill="#93C5FD">DATABASES</text>
-    <rect x="18" y="52" width="88" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="30" cy="69" r="2.8" fill="#3B82F6"/>
-    <text x="39" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">MongoDB</text>
-    <rect x="116" y="52" width="100" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="128" cy="69" r="2.8" fill="#3B82F6"/>
-    <text x="137" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">PostgreSQL</text>
+    <rect x="18" y="52" width="92" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(26, 62)"><path d="M7,1 C7,1 10.8,4.6 10.8,8.2 C10.8,10.6 9.1,12.2 7,12.8 C4.9,12.2 3.2,10.6 3.2,8.2 C3.2,4.6 7,1 7,1 Z" fill="#47A248"/><line x1="7" y1="4.5" x2="7" y2="13.5" stroke="#A7F3D0" stroke-width="1.1" stroke-linecap="round"/></g>
+    <text x="44" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">MongoDB</text>
+    <rect x="118" y="52" width="106" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(126, 62)"><circle cx="7" cy="7" r="5.6" fill="#336791"/><circle cx="5.3" cy="6" r="0.85" fill="#FFFFFF"/><circle cx="8.7" cy="6" r="0.85" fill="#FFFFFF"/><path d="M7,7.5 V11 C7,11.8 8.4,11.8 8.4,11" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/></g>
+    <text x="144" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">PostgreSQL</text>
   </g>
 
   <!-- ROW 2 RIGHT: TOOLS & PLATFORMS -->
@@ -107,14 +107,14 @@
     <rect width="260" height="108" rx="12" fill="#161B22" stroke="#262C36" stroke-width="1"/>
     <rect x="18" y="20" width="9" height="9" rx="2.5" fill="#3B82F6"/>
     <text x="35" y="29.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.6" fill="#93C5FD">TOOLS &amp; PLATFORMS</text>
-    <rect x="18" y="52" width="64" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="30" cy="69" r="2.8" fill="#3B82F6"/>
-    <text x="39" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Linux</text>
-    <rect x="90" y="52" width="50" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="102" cy="69" r="2.8" fill="#3B82F6"/>
-    <text x="111" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Git</text>
-    <rect x="148" y="52" width="74" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
-    <circle cx="160" cy="69" r="2.8" fill="#3B82F6"/>
-    <text x="169" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">GitHub</text>
+    <rect x="18" y="52" width="68" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(26, 62)"><rect x="1" y="1.5" width="12" height="11" rx="2.2" fill="#020617" stroke="#475569" stroke-width="0.9"/><path d="M3.6,5 L6.2,7 L3.6,9" fill="none" stroke="#FACC15" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><line x1="7.2" y1="9.2" x2="10.2" y2="9.2" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/></g>
+    <text x="44" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Linux</text>
+    <rect x="92" y="52" width="54" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(100, 62)"><circle cx="4" cy="3.2" r="1.5" fill="#F05032"/><circle cx="4" cy="10.8" r="1.5" fill="#F05032"/><circle cx="10.2" cy="7" r="1.5" fill="#F05032"/><path d="M4,4.7 V9.3 M4,5.5 C4,7 7.5,7 8.7,7" fill="none" stroke="#F05032" stroke-width="1.5" stroke-linecap="round"/></g>
+    <text x="118" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">Git</text>
+    <rect x="152" y="52" width="80" height="34" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1"/>
+    <g transform="translate(160, 62)"><path d="M7,1.2 A5.8,5.8 0 0,0 5.15,12.5 C5.45,12.55 5.55,12.37 5.55,12.22 V11.15 C3.95,11.5 3.6,10.4 3.6,10.4 C3.35,9.75 2.98,9.58 2.98,9.58 C2.47,9.23 3.02,9.24 3.02,9.24 C3.58,9.28 3.88,9.82 3.88,9.82 C4.38,10.68 5.2,10.43 5.57,10.28 C5.62,9.92 5.77,9.67 5.93,9.53 C4.65,9.38 3.3,8.89 3.3,6.68 C3.3,6.05 3.53,5.54 3.9,5.14 C3.84,4.99 3.64,4.4 3.96,3.6 C3.96,3.6 4.45,3.44 5.56,4.19 A5.5,5.5 0 0,1 8.44,4.19 C9.55,3.44 10.04,3.6 10.04,3.6 C10.36,4.4 10.16,4.99 10.1,5.14 C10.47,5.54 10.7,6.05 10.7,6.68 C10.7,8.9 9.35,9.38 8.06,9.52 C8.26,9.7 8.44,10.04 8.44,10.57 V12.22 C8.44,12.37 8.54,12.56 8.85,12.5 A5.8,5.8 0 0,0 7,1.2 Z" fill="#F8FAFC"/><circle cx="7" cy="7" r="0" fill="#0F172A"/></g>
+    <text x="178" y="73.5" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0">GitHub</text>
   </g>
 </svg>
