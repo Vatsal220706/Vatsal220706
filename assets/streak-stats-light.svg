@@ -66,7 +66,7 @@
     </g>
     <g transform='translate(250, 162)'>
         <text x='0' y='21' text-anchor='middle' fill='#57606A' font-family='Segoe UI, Ubuntu, sans-serif' font-weight='400' font-size='12'>
-            
+            Dec 06
         </text>
     </g>
     <!-- Ring -->
@@ -79,7 +79,7 @@
     <!-- Current Streak number -->
     <g transform='translate(250, 65)'>
         <text x='0' y='32' text-anchor='middle' fill='#D97706' font-family='Segoe UI, Ubuntu, sans-serif' font-weight='700' font-size='28'>
-            0
+            1
         </text>
     </g>
 
