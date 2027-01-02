@@ -69,11 +69,23 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/insights-card.svg?v=7" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/insights-card-light.svg?v=7" />
-    <img src="./assets/insights-card.svg?v=7" alt="Activity, Languages and Contribution Pulse" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/insights-card.svg?v=8" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/insights-card-light.svg?v=8" />
+    <img src="./assets/insights-card.svg?v=8" alt="Activity, Languages and Contribution Pulse" width="100%" />
   </picture>
 </p>
+
+<details>
+  <summary><b>View previous years' contribution archive</b></summary>
+  <br />
+  <p align="center">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/contribution-archive.svg?v=1" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/contribution-archive-light.svg?v=1" />
+      <img src="./assets/contribution-archive.svg?v=1" alt="Contribution Archive — Previous Years" width="100%" />
+    </picture>
+  </p>
+</details>
 
 ---
 

@@ -42,6 +42,8 @@ jobs:
           OUTPUT_PROGRESS_LIGHT = "assets/progress-card-light.svg"
           OUTPUT_INSIGHTS = "assets/insights-card.svg"
           OUTPUT_INSIGHTS_LIGHT = "assets/insights-card-light.svg"
+          OUTPUT_ARCHIVE = "assets/contribution-archive.svg"
+          OUTPUT_ARCHIVE_LIGHT = "assets/contribution-archive-light.svg"
           OUTPUT_LANGS = "assets/top-langs.svg"
           OUTPUT_LANGS_LIGHT = "assets/top-langs-light.svg"
 
@@ -192,6 +194,47 @@ jobs:
 
           # Sort by date
           all_days.sort(key=lambda d: d["date"])
+
+          # Fetch full historical contribution calendars (previous calendar years)
+          archive_years_data = []
+          first_year = created_date.year
+          for yr in range(now.year - 1, first_year - 1, -1):
+              yr_from = f"{yr:04d}-01-01T00:00:00Z"
+              yr_to = f"{yr:04d}-12-31T23:59:59Z"
+              yr_query = """
+              {
+                user(login: "%s") {
+                  contributionsCollection(from: "%s", to: "%s") {
+                    contributionCalendar {
+                      totalContributions
+                      weeks {
+                        contributionDays {
+                          contributionCount
+                          date
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+              """ % (USERNAME, yr_from, yr_to)
+              try:
+                  yr_res = graphql(yr_query)
+                  yr_cal = yr_res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+                  yr_day_map = {}
+                  for wk in yr_cal["weeks"]:
+                      for d_item in wk["contributionDays"]:
+                          yr_day_map[d_item["date"]] = d_item["contributionCount"]
+                  yr_total = yr_cal.get("totalContributions", sum(yr_day_map.values()))
+                  yr_active = sum(1 for c in yr_day_map.values() if c > 0)
+                  archive_years_data.append({
+                      "year": yr,
+                      "total": yr_total,
+                      "active_days": yr_active,
+                      "day_map": yr_day_map,
+                  })
+              except Exception as exc:
+                  print(f"Warning: could not fetch archive year {yr}: {exc}")
 
           # =============================
           # CALCULATE STREAKS
@@ -1061,7 +1104,7 @@ jobs:
                   "text": "#E2E8F0",
                   "muted": "#8B949E",
                   "track": "#212836",
-                  "pulse": ["#1E293B", "#1E3A8A", "#1D4ED8", "#3B82F6", "#38BDF8"],
+                  "pulse": ["#1E293B", "#1D54A3", "#0284C7", "#38BDF8", "#BAE6FD"],
               },
               "light": {
                   "bg": "#F7F7F5",
@@ -1077,7 +1120,7 @@ jobs:
                   "text": "#1E293B",
                   "muted": "#64748B",
                   "track": "#E2E8F0",
-                  "pulse": ["#E2E8F0", "#BFDBFE", "#60A5FA", "#2563EB", "#1D4ED8"],
+                  "pulse": ["#E2E8F0", "#93C5FD", "#3B82F6", "#1D4ED8", "#1E3A8A"],
               },
           }
 
@@ -1226,6 +1269,124 @@ jobs:
           svg_insights = render_insights_svg(INSIGHTS_THEMES["dark"])
           svg_insights_light = render_insights_svg(INSIGHTS_THEMES["light"])
 
+          # =============================================================
+          #  CARD 7: FULL-WIDTH CONTRIBUTION ARCHIVE (PREVIOUS YEARS)
+          # =============================================================
+
+          def render_year_pulse_matrix(year, day_count_map, pulse_colors, text_color):
+              month_blocks = []
+              for m in range(1, 13):
+                  first_d = datetime(year, m, 1)
+                  next_m = datetime(year + (m // 12), (m % 12) + 1, 1)
+                  n_days = (next_m - first_d).days
+                  start_row = (first_d.weekday() + 1) % 7  # Sun=0 .. Sat=6
+                  n_cols = ((start_row + n_days - 1) // 7) + 1
+                  cells = []
+                  for d_num in range(1, n_days + 1):
+                      ds = f"{year:04d}-{m:02d}-{d_num:02d}"
+                      pos = start_row + (d_num - 1)
+                      c_idx = pos // 7
+                      r_idx = pos % 7
+                      cnt = day_count_map.get(ds, 0)
+                      if cnt == 0:
+                          lvl = 0
+                      elif cnt <= 2:
+                          lvl = 1
+                      elif cnt <= 5:
+                          lvl = 2
+                      elif cnt <= 10:
+                          lvl = 3
+                      else:
+                          lvl = 4
+                      cells.append((c_idx, r_idx, lvl))
+                  month_blocks.append({
+                      "label": first_d.strftime("%b"),
+                      "n_cols": n_cols,
+                      "cells": cells,
+                  })
+
+              total_cols = sum(mb["n_cols"] for mb in month_blocks)
+              m_gap = 7.5
+              target_w = 764.0
+              step_x = (target_w - (len(month_blocks) - 1) * m_gap) / total_cols
+              cell_sz = round(step_x * 0.82, 2)
+              step_y = step_x
+              total_grid_w = sum(mb["n_cols"] * step_x - (step_x - cell_sz) for mb in month_blocks) + (len(month_blocks) - 1) * m_gap
+              cur_mx = (804.0 - total_grid_w) / 2.0
+              start_my = 35.0
+              matrix_svg = ""
+              for mb in month_blocks:
+                  mb_w = mb["n_cols"] * step_x - (step_x - cell_sz)
+                  for c_idx, r_idx, lvl in mb["cells"]:
+                      mx = cur_mx + c_idx * step_x
+                      my = start_my + r_idx * step_y
+                      matrix_svg += f'<rect x="{mx:.1f}" y="{my:.1f}" width="{cell_sz:.2f}" height="{cell_sz:.2f}" rx="2.2" ry="2.2" fill="{pulse_colors[lvl]}"/>'
+                  lbl_x = cur_mx + mb_w / 2.0
+                  lbl_y = start_my + 7 * step_y + 16
+                  matrix_svg += f'<text x="{lbl_x:.1f}" y="{lbl_y:.1f}" text-anchor="middle" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="13" font-weight="600" fill="{text_color}">{mb["label"]}</text>'
+                  cur_mx += mb_w + m_gap
+              return matrix_svg
+
+          def render_archive_svg(t):
+              w = 860
+              rx = 18
+              tile_h = 146
+              tile_gap = 16
+              header_h = 92
+              bottom_pad = 24
+              n_years = len(archive_years_data)
+
+              if n_years == 0:
+                  h = header_h + 74 + bottom_pad
+                  body = f"""<g transform="translate(28, {header_h})">
+              <rect width="804" height="68" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
+              <text x="402" y="40" text-anchor="middle" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="13.5" fill="{t['muted']}">No earlier calendar years on record yet — future years will appear here automatically.</text>
+          </g>"""
+              else:
+                  h = header_h + n_years * tile_h + (n_years - 1) * tile_gap + bottom_pad
+                  body_parts = []
+                  for idx, ydata in enumerate(archive_years_data):
+                      ty = header_h + idx * (tile_h + tile_gap)
+                      yr = ydata["year"]
+                      yr_total = ydata["total"]
+                      yr_active = ydata["active_days"]
+                      matrix_svg = render_year_pulse_matrix(yr, ydata["day_map"], t["pulse"], t["text"])
+                      summary_txt = f"{yr_total} CONTRIBUTION{'S' if yr_total != 1 else ''}  ·  {yr_active} ACTIVE DAY{'S' if yr_active != 1 else ''}"
+                      body_parts.append(f"""<g transform="translate(28, {ty})">
+              <rect width="804" height="{tile_h}" rx="12" fill="{t['tile']}" stroke="{t['tile_border']}" stroke-width="1"/>
+              <text x="18" y="21" font-family="'Courier New', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="{t['title_accent']}">{yr} CONTRIBUTION PULSE</text>
+              <text x="786" y="20" text-anchor="end" font-family="'Courier New', Consolas, monospace" font-size="10.2" font-weight="700" fill="{t['muted']}">{summary_txt}</text>
+              {matrix_svg}
+          </g>""")
+                  body = "\n          ".join(body_parts)
+
+              pulse_leg = ""
+              for li, pcol in enumerate(t["pulse"]):
+                  pulse_leg += f'<rect x="{738 + li * 12}" y="52" width="9" height="9" rx="2" fill="{pcol}"/>'
+
+              return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+          <defs>
+              {render_border_defs(w, h, rx)}
+          </defs>
+          <rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{rx}" ry="{rx}" fill="{t['bg']}"/>
+          {render_border_shade(w, h, rx)}
+
+          <!-- Header -->
+          <rect x="30" y="26" width="9" height="9" rx="2" fill="{t['dot']}"/>
+          <text x="47" y="34" font-family="'Courier New', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{t['eyebrow']}">HISTORICAL ACTIVITY  ·  FULL YEAR ARCHIVE</text>
+          <text x="30" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="{t['title']}">Contribution <tspan font-style="italic" fill="{t['title_accent']}">archive</tspan></text>
+
+          <text x="698" y="60" font-family="'Courier New', Consolas, monospace" font-size="10" fill="{t['muted']}">LESS</text>
+          {pulse_leg}
+          <text x="802" y="60" font-family="'Courier New', Consolas, monospace" font-size="10" fill="{t['muted']}">MORE</text>
+
+          {body}
+          </svg>
+          """
+
+          svg_archive = render_archive_svg(INSIGHTS_THEMES["dark"])
+          svg_archive_light = render_archive_svg(INSIGHTS_THEMES["light"])
+
           os.makedirs("assets", exist_ok=True)
 
           with open(OUTPUT_STATS, "w", encoding="utf-8") as f:
@@ -1257,6 +1418,12 @@ jobs:
 
           with open(OUTPUT_INSIGHTS_LIGHT, "w", encoding="utf-8") as f:
               f.write(svg_insights_light)
+
+          with open(OUTPUT_ARCHIVE, "w", encoding="utf-8") as f:
+              f.write(svg_archive)
+
+          with open(OUTPUT_ARCHIVE_LIGHT, "w", encoding="utf-8") as f:
+              f.write(svg_archive_light)
 
           print("GitHub statistics updated:")
           print("Commits:", commits)
