@@ -1104,7 +1104,7 @@ jobs:
                   "text": "#E2E8F0",
                   "muted": "#8B949E",
                   "track": "#212836",
-                  "pulse": ["#1E293B", "#1D54A3", "#0284C7", "#38BDF8", "#BAE6FD"],
+                  "pulse": ["#1E293B", "#1D4D9B", "#1D6FEB", "#0EA5E9", "#38D9FF"],
               },
               "light": {
                   "bg": "#F7F7F5",

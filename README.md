@@ -69,9 +69,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/insights-card.svg?v=8" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/insights-card-light.svg?v=8" />
-    <img src="./assets/insights-card.svg?v=8" alt="Activity, Languages and Contribution Pulse" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/insights-card.svg?v=9" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/insights-card-light.svg?v=9" />
+    <img src="./assets/insights-card.svg?v=9" alt="Activity, Languages and Contribution Pulse" width="100%" />
   </picture>
 </p>
 
@@ -80,9 +80,9 @@
   <br />
   <p align="center">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/contribution-archive.svg?v=1" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/contribution-archive-light.svg?v=1" />
-      <img src="./assets/contribution-archive.svg?v=1" alt="Contribution Archive — Previous Years" width="100%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/contribution-archive.svg?v=2" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/contribution-archive-light.svg?v=2" />
+      <img src="./assets/contribution-archive.svg?v=2" alt="Contribution Archive — Previous Years" width="100%" />
     </picture>
   </p>
 </details>
