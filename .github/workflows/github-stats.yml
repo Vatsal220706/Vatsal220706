@@ -1192,7 +1192,7 @@ jobs:
                           lvl = 3
                       else:
                           lvl = 4
-                      cells.append((c_idx, r_idx, lvl))
+                      cells.append((c_idx, r_idx, lvl, cnt, ds))
                   month_blocks.append({
                       "label": first_d.strftime("%b"),
                       "n_cols": n_cols,
@@ -1211,10 +1211,12 @@ jobs:
               matrix_svg = ""
               for mb in month_blocks:
                   mb_w = mb["n_cols"] * step_x - (step_x - cell_sz)
-                  for c_idx, r_idx, lvl in mb["cells"]:
+                  for c_idx, r_idx, lvl, cnt, ds in mb["cells"]:
                       mx = cur_mx + c_idx * step_x
                       my = start_my + r_idx * step_y
-                      matrix_svg += f'<rect x="{mx:.1f}" y="{my:.1f}" width="{cell_sz:.2f}" height="{cell_sz:.2f}" rx="2.2" ry="2.2" fill="{t["pulse"][lvl]}"/>'
+                      d_lbl = datetime.strptime(ds, "%Y-%m-%d").strftime("%b %d, %Y")
+                      tip = f"No contributions on {d_lbl}" if cnt == 0 else f"{cnt} contribution{'s' if cnt != 1 else ''} on {d_lbl}"
+                      matrix_svg += f'<rect x="{mx:.1f}" y="{my:.1f}" width="{cell_sz:.2f}" height="{cell_sz:.2f}" rx="2.2" ry="2.2" fill="{t["pulse"][lvl]}"><title>{tip}</title></rect>'
                   lbl_x = cur_mx + mb_w / 2.0
                   lbl_y = start_my + 7 * step_y + 16
                   matrix_svg += f'<text x="{lbl_x:.1f}" y="{lbl_y:.1f}" text-anchor="middle" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="13" font-weight="600" fill="{t["text"]}">{mb["label"]}</text>'
@@ -1298,7 +1300,7 @@ jobs:
                           lvl = 3
                       else:
                           lvl = 4
-                      cells.append((c_idx, r_idx, lvl))
+                      cells.append((c_idx, r_idx, lvl, cnt, ds))
                   month_blocks.append({
                       "label": first_d.strftime("%b"),
                       "n_cols": n_cols,
@@ -1317,10 +1319,12 @@ jobs:
               matrix_svg = ""
               for mb in month_blocks:
                   mb_w = mb["n_cols"] * step_x - (step_x - cell_sz)
-                  for c_idx, r_idx, lvl in mb["cells"]:
+                  for c_idx, r_idx, lvl, cnt, ds in mb["cells"]:
                       mx = cur_mx + c_idx * step_x
                       my = start_my + r_idx * step_y
-                      matrix_svg += f'<rect x="{mx:.1f}" y="{my:.1f}" width="{cell_sz:.2f}" height="{cell_sz:.2f}" rx="2.2" ry="2.2" fill="{pulse_colors[lvl]}"/>'
+                      d_lbl = datetime.strptime(ds, "%Y-%m-%d").strftime("%b %d, %Y")
+                      tip = f"No contributions on {d_lbl}" if cnt == 0 else f"{cnt} contribution{'s' if cnt != 1 else ''} on {d_lbl}"
+                      matrix_svg += f'<rect x="{mx:.1f}" y="{my:.1f}" width="{cell_sz:.2f}" height="{cell_sz:.2f}" rx="2.2" ry="2.2" fill="{pulse_colors[lvl]}"><title>{tip}</title></rect>'
                   lbl_x = cur_mx + mb_w / 2.0
                   lbl_y = start_my + 7 * step_y + 16
                   matrix_svg += f'<text x="{lbl_x:.1f}" y="{lbl_y:.1f}" text-anchor="middle" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="13" font-weight="600" fill="{text_color}">{mb["label"]}</text>'
